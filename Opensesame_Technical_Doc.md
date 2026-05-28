@@ -1,0 +1,449 @@
+# Opensesame — Tài liệu kỹ thuật dự án
+
+## Tổng quan
+
+Dự án nhận dạng keyword tiếng nói đa ngôn ngữ chạy trên STM32F407VG Discovery. Khi người dùng nói đúng keyword, board gửi tín hiệu về PC qua USB CDC và điều khiển LED trạng thái.
+
+**Keyword mục tiêu:** "Vừng ơi mở ra" (tiếng Việt), "Open Sesame" (tiếng Anh)
+
+---
+
+## Phần cứng
+
+| Thành phần | Chi tiết |
+|---|---|
+| Board | STM32F407VG Discovery (STM32F407VGTx, LQFP100) |
+| MCU | Cortex-M4F, 168MHz, 192KB RAM, 1MB Flash |
+| Mic | MP45DT02 (PDM mic, có sẵn trên shield) |
+| Kết nối PC | Micro USB (USB OTG FS — virtual COM port) |
+| LED trạng thái | PD12 (xanh), PD14 (đỏ) — có sẵn trên board |
+| Nút bấm | PA0 (Blue PushButton) — có sẵn trên board |
+
+---
+
+## Pipeline xử lý
+
+```
+MP45DT02 (PDM)
+    ↓ I2S2 + DMA Circular
+PDM → PCM conversion (libPDMFilter)
+    ↓ 16kHz, 16-bit
+High-pass filter (IIR biquad, cutoff ~80Hz)
+    ↓
+VAD — Speech Activity Detection (energy threshold)
+    ↓ chỉ pass khi có tiếng người
+Inference buffer (sliding window 2.5s)
+    ↓ 40,000 samples → Edge Impulse SDK
+MFCC extraction + Neural network inference
+    ↓ confidence score
+Threshold check (≥85% trigger)
+    ↓
+State machine (LOCKED ↔ OPENED)
+    ↓
+LED + USB CDC output
+```
+
+---
+
+## Cấu hình CubeMX (Project: Opensesame)
+
+### System Clock
+
+| Tham số | Giá trị |
+|---|---|
+| HSE | 8MHz (Crystal/Ceramic Resonator) |
+| PLL Source | HSE |
+| PLLM / PLLN / PLLP | /8 × 336 /2 |
+| SYSCLK / HCLK | 168MHz |
+| APB1 | 42MHz (/4) |
+| APB2 | 84MHz (/2) |
+| PLLI2SN / PLLI2SR | 256 / 5 → **51.2MHz** |
+| I2S clock error | **0.0%** |
+
+### I2S2 (Mic MP45DT02)
+
+| Tham số | Giá trị |
+|---|---|
+| Mode | Half-Duplex Master (Receive Only) |
+| Standard | I2S Philips |
+| Data/Frame format | 16 Bits Data on 16 Bits Frame |
+| Audio frequency | **32kHz** (real: 32.0 KHz, error 0.0%) |
+| Clock polarity | Low |
+| Clock source | I2S PLL Clock (51.2MHz) |
+| **Lý do 32kHz** | MP45DT02 là PDM mic — sau decimation ×64 ra 16kHz PCM |
+
+**Pins I2S2:**
+
+| Pin | Tín hiệu | Ghi chú |
+|---|---|---|
+| PB10 | I2S2_CK | Clock cho MP45DT02 |
+| PC3 | I2S2_SD | PDM data từ MP45DT02 |
+| PB12 | I2S2_WS | Tự assign bởi board preset, không dùng thực tế |
+
+### DMA (SPI2_RX)
+
+| Tham số | Giá trị |
+|---|---|
+| DMA Request | SPI2_RX |
+| Stream | DMA1 Stream 3 |
+| Direction | Peripheral To Memory |
+| Mode | **Circular** |
+| Priority | **Very High** |
+| Data Width (Peripheral) | Half Word (16-bit) |
+| Data Width (Memory) | Half Word (16-bit) |
+| Memory Increment | Enable |
+| Peripheral Increment | Disable |
+| FIFO | **Disable** |
+
+### USB OTG FS + CDC
+
+| Tham số | Giá trị |
+|---|---|
+| Mode | Device_Only |
+| Activate_VBUS | Enable |
+| Activate_SOF | **Disable** |
+| Class | Communication Device Class (Virtual Port Com) |
+| VID / PID | 1155 / 22336 |
+
+**Pins USB:**
+
+| Pin | Tín hiệu |
+|---|---|
+| PA9 | VBUS_FS |
+| PA10 | OTG_FS_ID |
+| PA11 | OTG_FS_DM |
+| PA12 | OTG_FS_DP |
+
+### GPIO
+
+| Pin | Label (Board Default) | Mode | Dùng cho |
+|---|---|---|---|
+| PD12 | LD4 [Green_Led] | Output | LED_OPEN (trạng thái mở) |
+| PD13 | LD3 [Orange Led] | Output | Dự phòng |
+| PD14 | LD5 [Red Led] | Output | LED_LOCK (trạng thái khoá) |
+| PD15 | LD6 [Blue Led] | Output | Dự phòng |
+| PA0 | B1 [Blue PushButton] | Input, NOPULL | Nút chuyển về LOCKED |
+
+> **Lưu ý:** Label giữ nguyên mặc định của board — không đổi. Trong code dùng tên HAL mặc định.
+
+```c
+/* Ví dụ dùng LED trong code */
+HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12, GPIO_PIN_SET);   // LED_OPEN ON
+HAL_GPIO_WritePin(GPIOD, GPIO_PIN_14, GPIO_PIN_RESET); // LED_LOCK OFF
+
+/* Đọc button */
+HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0); // 1 = pressed
+```
+
+### NVIC
+
+| Interrupt | Enabled | Preemption Priority | Sub Priority |
+|---|---|---|---|
+| DMA1 Stream3 global | ✅ | 5 | 0 |
+| USB OTG FS global | ✅ | 6 | 0 |
+| Priority Group | — | **4 bits preemption** | — |
+
+> **Lý do không dùng priority 0:** Conflict với HAL SysTick. Audio DMA cần cao nhất trong user space → priority 5.
+
+### SYS Timebase
+
+| Tham số | Giá trị |
+|---|---|
+| Timebase Source | **TIM6** |
+| Debug | Serial Wire |
+
+> **Lý do dùng TIM6:** Edge Impulse SDK dùng SysTick để đo thời gian inference — tránh conflict bằng cách chuyển HAL timebase sang TIM6.
+
+### Project Manager
+
+| Tham số | Giá trị |
+|---|---|
+| Toolchain | **CMake** |
+| Compiler | GCC |
+| Minimum Heap Size | **0x800** (2KB) |
+| Minimum Stack Size | **0x800** (2KB) |
+| Generate .c/.h pairs | ✅ Enable |
+| Keep user code | ✅ Enable |
+
+> **Lý do Heap 0x800:** USB CDC dùng dynamic allocation nội bộ — heap nhỏ hơn gây crash lúc init.
+
+### Peripherals không generate code (disabled)
+
+| Peripheral | Lý do bỏ |
+|---|---|
+| I2C1 | CS43L22 audio DAC — không dùng |
+| I2S3 | CS43L22 — không dùng |
+| SPI1 | LIS302DL accelerometer — không dùng |
+| USART2 | Thay bằng USB CDC |
+
+---
+
+## Buffer và Memory Layout
+
+```
+RAM 192KB phân bổ:
+  inference_buffer[40000] × 2 bytes = 80KB  → đặt tại CCMRAM
+  Edge Impulse model weights              ≈ 50-80KB  → Flash
+  USB CDC stack + heap                    ≈ 8KB
+  PDM buffer[512] × 2 bytes              = 1KB
+  PCM buffer[256] × 2 bytes              = 0.5KB
+  Stack + các biến khác                  ≈ 10KB
+```
+
+> **Quan trọng:** `inference_buffer` phải đặt tại CCMRAM (64KB riêng biệt, CPU access only, không qua DMA):
+```c
+__attribute__((section(".ccmram")))
+int16_t inference_buffer[40000];
+```
+
+### Thông số audio buffer
+
+| Tham số | Giá trị | Lý do |
+|---|---|---|
+| Sample rate | 16kHz | Chuẩn Edge Impulse KWS |
+| Window size | 2.5s = 40,000 samples | Cover keyword dài nhất |
+| Stride | 0.5s = 8,000 samples | Sliding window, balance latency/CPU |
+| PDM chunk | 512 samples | DMA half/full callback |
+| PCM sau decimation | 256 samples/chunk | Decimation ratio 64 |
+
+---
+
+## Phần mềm và công cụ
+
+### Development
+
+| Công cụ | Version | Link |
+|---|---|---|
+| STM32CubeMX | 6.17.0 | [st.com](https://www.st.com/en/development-tools/stm32cubemx.html) |
+| STM32Cube FW F4 | V1.28.3 | Qua CubeMX |
+| VSCode | Latest | [code.visualstudio.com](https://code.visualstudio.com) |
+| arm-none-eabi-gcc | Latest | ARM toolchain |
+| CMake | ≥3.22 | [cmake.org](https://cmake.org) |
+| OpenOCD | Latest | Flash/debug qua ST-Link |
+
+**VSCode extensions cần thiết:**
+- CMake Tools
+- Cortex-Debug
+- C/C++ Extension Pack
+
+### Machine Learning
+
+| Công cụ | Mục đích |
+|---|---|
+| Edge Impulse Studio | Train model KWS |
+| Edge Impulse CLI | Export C++ SDK |
+| Mozilla Common Voice | Dataset unknown/tiếng Việt |
+| ESC-50 | Dataset noise |
+
+---
+
+## Edge Impulse Configuration
+
+| Tham số | Giá trị |
+|---|---|
+| Window size | 2500ms |
+| Window stride | 500ms |
+| Sample rate | 16000Hz |
+| DSP block | MFCC |
+| Model | MFCC + small CNN hoặc MLP |
+| Quantization | **Int8** (giảm 4× model size) |
+| Target | Cortex-M4F |
+
+### Classes
+
+| Class | Số mẫu tối thiểu | Nội dung |
+|---|---|---|
+| `vung_oi_mo_ra_vn` | 80–120 | Keyword chính — thu qua mic board |
+| `open_sesame_en` | 60–80 | Keyword tiếng Anh |
+| `noise` | 50–80 | Tiếng ồn môi trường (quạt, điều hoà, xe) |
+| `unknown` | 150–180 | Tiếng Việt random + tiếng Anh random + biến thể sai keyword |
+
+**Phân bổ unknown (150–180 mẫu):**
+- 40 mẫu: tiếng Việt thông thường (Mozilla Common Voice)
+- 40 mẫu: tiếng Anh thông thường (Google Speech Commands)
+- 30 mẫu: biến thể sai keyword (sai tone, thiếu âm tiết)
+- 20 mẫu: silence/breath sounds
+- 20 mẫu: ngôn ngữ khác nếu cần
+
+---
+
+## Thu data
+
+### Nguyên tắc
+
+> **Bắt buộc thu qua mic MP45DT02 trên board** — model học màu âm của mic cụ thể. Thu bằng mic khác → mismatch → accuracy giảm mạnh.
+
+### Yêu cầu mẫu keyword
+
+| Yêu cầu | Chi tiết |
+|---|---|
+| Độ dài mẫu | 3.0–3.5s (keyword 2.5s + padding 200–400ms mỗi đầu) |
+| Số người thu | Tối thiểu 3 người (giọng khác nhau) |
+| Môi trường | Phòng yên tĩnh + phòng có quạt/điều hoà |
+| Khoảng cách mic | 30cm, 50cm, 1m |
+| Tốc độ đọc | Nhanh, bình thường, chậm |
+
+### Augmentation trong Edge Impulse
+
+Bật augmentation để từ 50 mẫu clean → 150–200 mẫu hiệu quả:
+- Add background noise
+- Time stretch ±10%
+- Pitch shift nhẹ
+- Add reverb
+
+---
+
+## State Machine
+
+```
+LOCKED:
+  LED PD14 (đỏ) = ON
+  LED PD12 (xanh) = OFF
+  Lắng nghe keyword liên tục
+
+OPENED:
+  LED PD14 (đỏ) = OFF
+  LED PD12 (xanh) = ON
+  Timeout 5s → tự về LOCKED
+  Nút PA0 pressed → về LOCKED ngay
+
+Chuyển trạng thái:
+  LOCKED + keyword ≥85% → OPENED
+  OPENED + timeout    → LOCKED
+  OPENED + PA0        → LOCKED
+```
+
+### USB CDC Output format
+
+```
+"KEYWORD_DETECTED:87\n"   // confidence %
+"STATE:OPENED\n"
+"STATE:LOCKED\n"
+```
+
+---
+
+## Lưu ý quan trọng khi code
+
+### 1. USB CDC và inference không xung đột nếu dùng đúng
+
+```c
+// ✅ Đúng — gửi CDC sau khi inference xong, có timeout
+uint32_t t = HAL_GetTick();
+while (CDC_Transmit_FS(buf, len) == USBD_BUSY) {
+    if (HAL_GetTick() - t > 10) break;
+}
+
+// ❌ Sai — không gọi CDC trong interrupt context
+void HAL_I2S_RxHalfCpltCallback(void) {
+    CDC_Transmit_FS(...); // KHÔNG làm thế này
+}
+```
+
+### 2. VAD phải tự implement — Edge Impulse không có sẵn
+
+```c
+// Energy-based VAD đơn giản, đủ dùng
+int16_t is_speech(int16_t *pcm, int len) {
+    int32_t energy = 0;
+    for (int i = 0; i < len; i++)
+        energy += abs(pcm[i]);
+    energy /= len;
+    return energy > VAD_THRESHOLD; // tune thực nghiệm
+}
+```
+
+> VAD_THRESHOLD không có giá trị cố định — phải đo energy level của mic trong môi trường thực tế rồi mới set.
+
+### 3. Thứ tự init trong main.c
+
+```c
+MX_GPIO_Init();
+MX_DMA_Init();       // DMA phải init TRƯỚC I2S
+MX_I2S2_Init();
+MX_USB_DEVICE_Init();
+MX_TIM6_Init();      // Timebase
+// Sau đó mới bắt đầu DMA receive
+HAL_I2S_Receive_DMA(&hi2s2, pdm_buffer, PDM_BUFFER_SIZE);
+```
+
+### 4. Khi tích hợp Edge Impulse SDK
+
+Không tự tính MFCC — dùng hoàn toàn của SDK:
+
+```c
+signal_t signal;
+numpy::signal_from_buffer(inference_buffer, 40000, &signal);
+
+ei_impulse_result_t result;
+EI_IMPULSE_ERROR err = run_classifier(&signal, &result, false);
+
+float confidence = result.classification[KEYWORD_IDX].value;
+```
+
+---
+
+## Cấu trúc thư mục sau generate
+
+```
+Opensesame/
+  Core/
+    Src/
+      main.c              ← vòng lặp chính, viết code tại đây
+      audio_pipeline.c    ← tự tạo: PDM2PCM, VAD, buffer
+      door_control.c      ← tự tạo: state machine, LED, button
+      stm32f4xx_it.c      ← interrupt handlers (DMA callback)
+    Inc/
+      main.h
+      audio_pipeline.h
+      door_control.h
+  Drivers/
+    BSP/
+      PDM2PCM/            ← thêm thủ công sau generate
+        libPDMFilter_CM4_GCC_wc32.a
+        PDMFilter.h
+  edge-impulse-sdk/       ← thêm sau khi export từ Edge Impulse
+  CMakeLists.txt          ← cần chỉnh để add PDM2PCM + EI SDK
+  Opensesame.ioc
+```
+
+---
+
+## Bước thực hiện theo thứ tự
+
+```
+Bước 1: Verify mic hoạt động
+  → Stream PCM qua USB CDC về PC
+  → Plot waveform, confirm 16kHz, không có noise lạ
+
+Bước 2: Add PDM2PCM library
+  → Copy libPDMFilter_CM4_GCC_wc32.a vào project
+  → Chỉnh CMakeLists.txt
+
+Bước 3: Implement audio pipeline
+  → DMA callback → PDM2PCM → High-pass filter → VAD → buffer
+
+Bước 4: Thu data và train model
+  → Thu qua mic board, import Edge Impulse
+  → Train, export C++ SDK
+
+Bước 5: Tích hợp Edge Impulse SDK
+  → Add SDK vào CMakeLists.txt
+  → Kết nối buffer với run_classifier()
+
+Bước 6: State machine và output
+  → LED, button, USB CDC
+  → Test đầu cuối
+```
+
+---
+
+## File tham khảo
+
+| File | Nội dung |
+|---|---|
+| `Opensesame.ioc` | CubeMX config đầy đủ |
+| `AlibabaProject.ioc` | Project cũ — chỉ dùng để tham khảo, KHÔNG dùng lại |
+| `CMakeLists.txt` | Cần chỉnh thủ công sau generate |
+
+> `AlibabaProject.ioc` có lỗi: I2S clock sai (96MHz thay vì 51.2MHz), dùng FreeRTOS over-engineered, audio frequency error -0.26%. **Không dùng lại.**
