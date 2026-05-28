@@ -21,6 +21,7 @@
 #include "crc.h"
 #include "dma.h"
 #include "i2s.h"
+#include "pdm2pcm.h"
 #include "usb_device.h"
 #include "gpio.h"
 
@@ -94,6 +95,7 @@ int main(void)
   MX_I2S2_Init();
   MX_USB_DEVICE_Init();
   MX_CRC_Init();
+  MX_PDM2PCM_Init();
   /* USER CODE BEGIN 2 */
   HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12, GPIO_PIN_SET);  // LED xanh ON
   audio_pipeline_init();

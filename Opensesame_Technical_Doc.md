@@ -67,17 +67,17 @@ LED + USB CDC output
 | Mode | Half-Duplex Master (Receive Only) |
 | Standard | I2S Philips |
 | Data/Frame format | 16 Bits Data on 16 Bits Frame |
-| Audio frequency | **32kHz** (real: 32.0 KHz, error 0.0%) |
+| Audio frequency | **64kHz** (real: 64.0 KHz, error 0.0%) |
 | Clock polarity | Low |
 | Clock source | I2S PLL Clock (51.2MHz) |
-| **Lý do 32kHz** | MP45DT02 là PDM mic — sau decimation ×64 ra 16kHz PCM |
+| **Lý do 64kHz** | MP45DT02 là PDM mic — sau decimation x128 ra 16kHz PCM |
 
 **Pins I2S2:**
 
 | Pin | Tín hiệu | Ghi chú |
 |---|---|---|
-| PB10 | I2S2_CK | Clock cho MP45DT02 |
-| PC3 | I2S2_SD | PDM data từ MP45DT02 |
+| PB10 | I2S2_CK | Clock cho MP45DT02 (GPIO Speed: VERY_HIGH) |
+| PC3 | I2S2_SD | PDM data từ MP45DT02 (GPIO Speed: VERY_HIGH) |
 | PB12 | I2S2_WS | Tự assign bởi board preset, không dùng thực tế |
 
 ### DMA (SPI2_RX)
@@ -94,6 +94,18 @@ LED + USB CDC output
 | Memory Increment | Enable |
 | Peripheral Increment | Disable |
 | FIFO | **Disable** |
+
+### PDM2PCM (Middleware)
+
+| Tham số | Giá trị | Ghi chú |
+|---|---|---|
+| Bit order | **MSB** (PDM_FILTER_BIT_ORDER_MSB) | Bắt buộc đối với MP45DT02 |
+| Endianness | **LE** (PDM_FILTER_ENDIANNESS_LE) | Chuẩn Little-Endian của ARM |
+| Input Channels | **1** (Mono) | Micro đơn |
+| Output Channels | **1** (Mono) | PCM mono |
+| Decimation factor | **128** (PDM_FILTER_DEC_FACTOR_128) | Chuyển clock 2.048 MHz về 16 kHz PCM |
+| Output samples number | **16** | Số mẫu giải mã mỗi lần gọi bộ lọc |
+| Mic gain | **16** | Lượng khuếch đại (dB) tránh rè / quá nhỏ |
 
 ### USB OTG FS + CDC
 
@@ -185,7 +197,7 @@ RAM 192KB phân bổ:
   inference_buffer[40000] × 2 bytes = 80KB  → đặt tại CCMRAM
   Edge Impulse model weights              ≈ 50-80KB  → Flash
   USB CDC stack + heap                    ≈ 8KB
-  PDM buffer[512] × 2 bytes              = 1KB
+  PDM buffer[2048] × 2 bytes             = 4KB
   PCM buffer[256] × 2 bytes              = 0.5KB
   Stack + các biến khác                  ≈ 10KB
 ```
@@ -203,8 +215,8 @@ int16_t inference_buffer[40000];
 | Sample rate | 16kHz | Chuẩn Edge Impulse KWS |
 | Window size | 2.5s = 40,000 samples | Cover keyword dài nhất |
 | Stride | 0.5s = 8,000 samples | Sliding window, balance latency/CPU |
-| PDM chunk | 512 samples | DMA half/full callback |
-| PCM sau decimation | 256 samples/chunk | Decimation ratio 64 |
+| PDM chunk | 1024 samples | DMA half/full callback |
+| PCM sau decimation | 128 samples/chunk | Decimation ratio 128 (gom 2 nửa = 256 mẫu) |
 
 ---
 
@@ -380,6 +392,19 @@ EI_IMPULSE_ERROR err = run_classifier(&signal, &result, false);
 
 float confidence = result.classification[KEYWORD_IDX].value;
 ```
+
+### 5. Khắc phục lỗi Microphone Sleep/Flatline & CubeMX Overwrite
+
+> [!WARNING]
+> **Lưu ý cực kỳ quan trọng về 2 lỗi nghiêm trọng khi cấu hình:**
+>
+> 1. **Lỗi Flatline (Microphone Sleep/Không có dữ liệu)**:
+>    * Ban đầu I2S2 Audio Frequency được đặt là `32kHz`, sinh ra PDM clock khoảng $1.02\text{ MHz}$ (sát giới hạn dưới $1.0\text{ MHz}$ của MP45DT02). Khi kết hợp với tốc độ GPIO `LOW` mặc định, sườn xung nhịp bị bo tròn khiến micro không hoạt động và chỉ trả về dữ liệu phẳng lỳ (`0x0000` hoặc `0xFFFF`).
+>    * **Khắc phục**: Đặt I2S2 Audio Frequency thành **`64000` Hz** (64kHz) để tạo clock ổn định **`2.048 MHz`**, đồng thời đổi tốc độ chân GPIO `PC3` và `PB10` thành **`VERY_HIGH`** trong CubeMX.
+>
+> 2. **Lỗi bị ghi đè/xóa code khi Generate Code từ file .ioc**:
+>    * Vòng lặp chính trong `main.c` cần gọi `audio_pipeline_process();` liên tục. Nếu viết hàm này ở ngoài các thẻ ghi chú `USER CODE` của CubeMX, hàm sẽ bị xóa sạch mỗi lần cấu hình lại file `.ioc` và sinh lại code.
+>    * **Khắc phục**: Luôn đặt lệnh gọi hàm `audio_pipeline_process();` và các code khởi tạo tùy biến bên trong khối **`/* USER CODE BEGIN 3 */`** và **`/* USER CODE END 3 */`** trong `main.c`.
 
 ---
 

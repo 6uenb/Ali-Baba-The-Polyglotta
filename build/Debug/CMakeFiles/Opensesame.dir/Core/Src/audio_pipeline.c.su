@@ -1,4 +1,13 @@
-/home/quang/stm32prj/407/Opensesame/Core/Src/audio_pipeline.c:11:6:audio_pipeline_init	8	static
-/home/quang/stm32prj/407/Opensesame/Core/Src/audio_pipeline.c:16:6:audio_pdm_half_callback	8	static
-/home/quang/stm32prj/407/Opensesame/Core/Src/audio_pipeline.c:22:6:audio_pdm_full_callback	4	static
-/home/quang/stm32prj/407/Opensesame/Core/Src/audio_pipeline.c:27:6:audio_pipeline_process	16	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/audio_pipeline.c:26:13:audio_filter_apply	40	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/audio_pipeline.c:58:16:audio_vad_process	24	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/audio_pipeline.c:78:9:audio_vad_is_active	4	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/audio_pipeline.c:82:9:audio_vad_get_last_energy	4	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/audio_pipeline.c:93:6:audio_ring_buffer_push	24	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/audio_pipeline.c:106:9:audio_ring_buffer_get_sample	24	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/audio_pipeline.c:118:10:audio_ring_buffer_get_count	4	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/audio_pipeline.c:122:6:audio_ring_buffer_clear	4	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/audio_pipeline.c:128:13:audio_ring_buffer_debug_dump	64	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/audio_pipeline.c:168:6:audio_pipeline_init	8	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/audio_pipeline.c:172:6:audio_pdm_half_callback	4	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/audio_pipeline.c:177:6:audio_pdm_full_callback	8	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/audio_pipeline.c:183:6:audio_pipeline_process	24	static
