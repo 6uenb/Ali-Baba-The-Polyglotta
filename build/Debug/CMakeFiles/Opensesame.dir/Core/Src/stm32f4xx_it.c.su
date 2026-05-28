@@ -10,3 +10,5 @@
 /home/quang/stm32prj/407/Opensesame/Core/Src/stm32f4xx_it.c:207:6:DMA1_Stream3_IRQHandler	8	static
 /home/quang/stm32prj/407/Opensesame/Core/Src/stm32f4xx_it.c:221:6:TIM6_DAC_IRQHandler	8	static
 /home/quang/stm32prj/407/Opensesame/Core/Src/stm32f4xx_it.c:235:6:OTG_FS_IRQHandler	8	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/stm32f4xx_it.c:249:6:HAL_I2S_RxHalfCpltCallback	16	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/stm32f4xx_it.c:255:6:HAL_I2S_RxCpltCallback	16	static

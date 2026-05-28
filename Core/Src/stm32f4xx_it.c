@@ -244,5 +244,18 @@ void OTG_FS_IRQHandler(void)
 }
 
 /* USER CODE BEGIN 1 */
+#include "audio_pipeline.h"
+
+void HAL_I2S_RxHalfCpltCallback(I2S_HandleTypeDef *hi2s) {
+    if (hi2s->Instance == SPI2) {
+        audio_pdm_half_callback();
+    }
+}
+
+void HAL_I2S_RxCpltCallback(I2S_HandleTypeDef *hi2s) {
+    if (hi2s->Instance == SPI2) {
+        audio_pdm_full_callback();
+    }
+}
 
 /* USER CODE END 1 */

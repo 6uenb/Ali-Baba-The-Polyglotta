@@ -1,0 +1,4 @@
+/home/quang/stm32prj/407/Opensesame/Core/Src/audio_pipeline.c:11:6:audio_pipeline_init	8	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/audio_pipeline.c:16:6:audio_pdm_half_callback	8	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/audio_pipeline.c:22:6:audio_pdm_full_callback	4	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/audio_pipeline.c:27:6:audio_pipeline_process	16	static
