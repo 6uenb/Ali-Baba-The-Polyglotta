@@ -85,14 +85,38 @@ int32_t audio_vad_get_last_energy(void) {
 
 // ---- Inference Ring Buffer (40,000 samples / 2.5s) ----
 #define INFERENCE_BUFFER_SIZE 40000
+#define VIRTUAL_CCM_SIZE      30000
+#define VIRTUAL_SRAM_SIZE     10000  // INFERENCE_BUFFER_SIZE - VIRTUAL_CCM_SIZE
 
-static int16_t inference_ring_buffer[INFERENCE_BUFFER_SIZE];
+// Place 60 KB in core-coupled CCMRAM
+__attribute__((section(".ccmram")))
+static int16_t ccm_buffer[VIRTUAL_CCM_SIZE];
+
+// Place 20 KB in general SRAM1
+static int16_t sram_buffer[VIRTUAL_SRAM_SIZE];
+
 static uint32_t inference_ring_write_idx = 0;
 static uint32_t inference_ring_count = 0;
 
+static void virtual_array_set(uint32_t idx, int16_t val) {
+    if (idx < VIRTUAL_CCM_SIZE) {
+        ccm_buffer[idx] = val;
+    } else {
+        sram_buffer[idx - VIRTUAL_CCM_SIZE] = val;
+    }
+}
+
+static int16_t virtual_array_get(uint32_t idx) {
+    if (idx < VIRTUAL_CCM_SIZE) {
+        return ccm_buffer[idx];
+    } else {
+        return sram_buffer[idx - VIRTUAL_CCM_SIZE];
+    }
+}
+
 void audio_ring_buffer_push(const int16_t *samples, uint32_t len) {
     for (uint32_t i = 0; i < len; i++) {
-        inference_ring_buffer[inference_ring_write_idx] = samples[i];
+        virtual_array_set(inference_ring_write_idx, samples[i]);
         inference_ring_write_idx++;
         if (inference_ring_write_idx >= INFERENCE_BUFFER_SIZE) {
             inference_ring_write_idx = 0;
@@ -112,7 +136,7 @@ int16_t audio_ring_buffer_get_sample(uint32_t index) {
         start_idx = inference_ring_write_idx;
     }
     uint32_t real_idx = (start_idx + index) % INFERENCE_BUFFER_SIZE;
-    return inference_ring_buffer[real_idx];
+    return virtual_array_get(real_idx);
 }
 
 uint32_t audio_ring_buffer_get_count(void) {

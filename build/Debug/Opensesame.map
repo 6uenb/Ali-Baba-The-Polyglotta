@@ -6578,7 +6578,7 @@ LOAD /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eab
                 0x08000000                g_pfnVectors
                 0x08000188                        . = ALIGN (0x4)
 
-.text           0x08000188     0xb910
+.text           0x08000188     0xb988
                 0x08000188                        . = ALIGN (0x4)
  *(.text)
  .text          0x08000188       0x40 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/crtbegin.o
@@ -7350,200 +7350,205 @@ LOAD /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eab
                 0x08008d4c      0x128 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
  .text.audio_vad_process
                 0x08008e74       0x9c CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
+ .text.virtual_array_set
+                0x08008f10       0x48 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
+ .text.virtual_array_get
+                0x08008f58       0x40 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
  .text.audio_ring_buffer_push
-                0x08008f10       0x80 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
-                0x08008f10                audio_ring_buffer_push
+                0x08008f98       0x78 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
+                0x08008f98                audio_ring_buffer_push
  .text.audio_ring_buffer_get_sample
-                0x08008f90       0x6c CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
-                0x08008f90                audio_ring_buffer_get_sample
+                0x08009010       0x64 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
+                0x08009010                audio_ring_buffer_get_sample
  .text.audio_ring_buffer_get_count
-                0x08008ffc       0x18 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
-                0x08008ffc                audio_ring_buffer_get_count
+                0x08009074       0x18 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
+                0x08009074                audio_ring_buffer_get_count
  .text.audio_ring_buffer_debug_dump
-                0x08009014      0x158 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
+                0x0800908c      0x158 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
  .text.audio_pipeline_init
-                0x0800916c       0x1c CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
-                0x0800916c                audio_pipeline_init
+                0x080091e4       0x1c CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
+                0x080091e4                audio_pipeline_init
  .text.audio_pdm_half_callback
-                0x08009188       0x24 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
-                0x08009188                audio_pdm_half_callback
+                0x08009200       0x24 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
+                0x08009200                audio_pdm_half_callback
  .text.audio_pdm_full_callback
-                0x080091ac       0x2c CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
-                0x080091ac                audio_pdm_full_callback
+                0x08009224       0x2c CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
+                0x08009224                audio_pdm_full_callback
  .text.audio_pipeline_process
-                0x080091d8      0x128 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
-                0x080091d8                audio_pipeline_process
+                0x08009250      0x128 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
+                0x08009250                audio_pipeline_process
  .text.D16_GENERIC
-                0x08009300      0x118 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
+                0x08009378      0x118 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
  .text.D24_GENERIC
-                0x08009418      0x188 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
+                0x08009490      0x188 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
  .text.D32_GENERIC
-                0x080095a0      0x188 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
+                0x08009618      0x188 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
  .text.D48_GENERIC
-                0x08009728      0x1e8 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
+                0x080097a0      0x1e8 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
  .text.D64_GENERIC
-                0x08009910      0x21c /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
+                0x08009988      0x21c /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
  .text.D80_GENERIC
-                0x08009b2c      0x294 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
+                0x08009ba4      0x294 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
  .text.D128_GENERIC
-                0x08009dc0      0x3e0 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
+                0x08009e38      0x3e0 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
  .text.D16_1CH_HTONS_VOL_HP
-                0x0800a1a0       0xe8 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
+                0x0800a218       0xe8 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
  .text.D24_1CH_HTONS_VOL_HP
-                0x0800a288      0x144 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
+                0x0800a300      0x144 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
  .text.D32_1CH_HTONS_VOL_HP
-                0x0800a3cc      0x11c /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
+                0x0800a444      0x11c /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
  .text.D48_1CH_HTONS_VOL_HP
-                0x0800a4e8      0x16c /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
+                0x0800a560      0x16c /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
  .text.D64_1CH_HTONS_VOL_HP
-                0x0800a654      0x1a0 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
+                0x0800a6cc      0x1a0 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
  .text.D80_1CH_HTONS_VOL_HP
-                0x0800a7f4      0x208 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
+                0x0800a86c      0x208 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
  .text.D128_1CH_HTONS_VOL_HP
-                0x0800a9fc      0x324 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
+                0x0800aa74      0x324 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
  .text.PDM_Filter_Init
-                0x0800ad20      0x1a0 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
-                0x0800ad20                PDM_Filter_Init
+                0x0800ad98      0x1a0 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
+                0x0800ad98                PDM_Filter_Init
  .text.PDM_Filter_setConfig
-                0x0800aec0      0x20c /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
-                0x0800aec0                PDM_Filter_setConfig
+                0x0800af38      0x20c /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
+                0x0800af38                PDM_Filter_setConfig
  .text.PDM_Filter
-                0x0800b0cc       0x34 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
-                0x0800b0cc                PDM_Filter
- .text.powf     0x0800b100       0xbc /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_pow.o)
-                0x0800b100                powf
- .text.finitef  0x0800b1bc       0x14 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_finite.o)
-                0x0800b1bc                finitef
- .text.roundf   0x0800b1d0       0x4c /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_round.o)
-                0x0800b1d0                roundf
+                0x0800b144       0x34 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
+                0x0800b144                PDM_Filter
+ .text.powf     0x0800b178       0xbc /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_pow.o)
+                0x0800b178                powf
+ .text.finitef  0x0800b234       0x14 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_finite.o)
+                0x0800b234                finitef
+ .text.roundf   0x0800b248       0x4c /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_round.o)
+                0x0800b248                roundf
  .text.__ieee754_powf
-                0x0800b21c      0x6b8 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_pow.o)
-                0x0800b21c                __ieee754_powf
- .text.fabsf    0x0800b8d4       0x10 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fabs.o)
-                0x0800b8d4                fabsf
- .text.scalbnf  0x0800b8e4       0xdc /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_scalbn.o)
-                0x0800b8e4                scalbnf
+                0x0800b294      0x6b8 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_pow.o)
+                0x0800b294                __ieee754_powf
+ .text.fabsf    0x0800b94c       0x10 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fabs.o)
+                0x0800b94c                fabsf
+ .text.scalbnf  0x0800b95c       0xdc /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_scalbn.o)
+                0x0800b95c                scalbnf
  .text.with_errnof
-                0x0800b9c0       0x1c /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-math_errf.o)
- .text.xflowf   0x0800b9dc       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-math_errf.o)
+                0x0800ba38       0x1c /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-math_errf.o)
+ .text.xflowf   0x0800ba54       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-math_errf.o)
  .text.__math_uflowf
-                0x0800b9fc        0xc /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-math_errf.o)
-                0x0800b9fc                __math_uflowf
+                0x0800ba74        0xc /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-math_errf.o)
+                0x0800ba74                __math_uflowf
  .text.__math_oflowf
-                0x0800ba08        0xc /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-math_errf.o)
-                0x0800ba08                __math_oflowf
+                0x0800ba80        0xc /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-math_errf.o)
+                0x0800ba80                __math_oflowf
  .text.__ieee754_sqrtf
-                0x0800ba14        0x8 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_sqrt.o)
-                0x0800ba14                __ieee754_sqrtf
- .text.memset   0x0800ba1c       0x10 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-memset.o)
-                0x0800ba1c                memset
- .text.__errno  0x0800ba2c        0xc /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-errno.o)
-                0x0800ba2c                __errno
+                0x0800ba8c        0x8 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_sqrt.o)
+                0x0800ba8c                __ieee754_sqrtf
+ .text.memset   0x0800ba94       0x10 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-memset.o)
+                0x0800ba94                memset
+ .text.__errno  0x0800baa4        0xc /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-errno.o)
+                0x0800baa4                __errno
  .text.__libc_init_array
-                0x0800ba38       0x48 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-init.o)
-                0x0800ba38                __libc_init_array
+                0x0800bab0       0x48 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-init.o)
+                0x0800bab0                __libc_init_array
  *(.glue_7)
- .glue_7        0x0800ba80        0x0 linker stubs
+ .glue_7        0x0800baf8        0x0 linker stubs
  *(.glue_7t)
- .glue_7t       0x0800ba80        0x0 linker stubs
+ .glue_7t       0x0800baf8        0x0 linker stubs
  *(.eh_frame)
- .eh_frame      0x0800ba80        0x0 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/crtbegin.o
+ .eh_frame      0x0800baf8        0x0 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/crtbegin.o
  *(.init)
- .init          0x0800ba80        0x4 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/crti.o
-                0x0800ba80                _init
- .init          0x0800ba84        0x8 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/crtn.o
+ .init          0x0800baf8        0x4 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/crti.o
+                0x0800baf8                _init
+ .init          0x0800bafc        0x8 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/crtn.o
  *(.fini)
- .fini          0x0800ba8c        0x4 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/crti.o
-                0x0800ba8c                _fini
- .fini          0x0800ba90        0x8 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/crtn.o
-                0x0800ba98                        . = ALIGN (0x4)
-                0x0800ba98                        _etext = .
+ .fini          0x0800bb04        0x4 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/crti.o
+                0x0800bb04                _fini
+ .fini          0x0800bb08        0x8 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/crtn.o
+                0x0800bb10                        . = ALIGN (0x4)
+                0x0800bb10                        _etext = .
 
-.vfp11_veneer   0x0800ba98        0x0
- .vfp11_veneer  0x0800ba98        0x0 linker stubs
+.vfp11_veneer   0x0800bb10        0x0
+ .vfp11_veneer  0x0800bb10        0x0 linker stubs
 
-.v4_bx          0x0800ba98        0x0
- .v4_bx         0x0800ba98        0x0 linker stubs
+.v4_bx          0x0800bb10        0x0
+ .v4_bx         0x0800bb10        0x0 linker stubs
 
-.iplt           0x0800ba98        0x0
- .iplt          0x0800ba98        0x0 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/crtbegin.o
+.iplt           0x0800bb10        0x0
+ .iplt          0x0800bb10        0x0 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/crtbegin.o
 
-.rodata         0x0800ba98       0xbc
-                0x0800ba98                        . = ALIGN (0x4)
+.rodata         0x0800bb10       0xbc
+                0x0800bb10                        . = ALIGN (0x4)
  *(.rodata)
- .rodata        0x0800ba98       0x46 CMakeFiles/Opensesame.dir/USB_DEVICE/App/usbd_desc.c.obj
- *fill*         0x0800bade        0x2 
- .rodata        0x0800bae0       0x1b CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
+ .rodata        0x0800bb10       0x46 CMakeFiles/Opensesame.dir/USB_DEVICE/App/usbd_desc.c.obj
+ *fill*         0x0800bb56        0x2 
+ .rodata        0x0800bb58       0x1b CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
  *(.rodata*)
- *fill*         0x0800bafb        0x1 
+ *fill*         0x0800bb73        0x1 
  .rodata.AHBPrescTable
-                0x0800bafc       0x10 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f4xx.c.obj
-                0x0800bafc                AHBPrescTable
+                0x0800bb74       0x10 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f4xx.c.obj
+                0x0800bb74                AHBPrescTable
  .rodata.APBPrescTable
-                0x0800bb0c        0x8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f4xx.c.obj
-                0x0800bb0c                APBPrescTable
+                0x0800bb84        0x8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f4xx.c.obj
+                0x0800bb84                APBPrescTable
  .rodata.flagBitshiftOffset.0
-                0x0800bb14        0x8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.c.obj
+                0x0800bb8c        0x8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.c.obj
  .rodata.CSWTCH.387
-                0x0800bb1c       0x1c /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
+                0x0800bb94       0x1c /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
  .rodata.CSWTCH.388
-                0x0800bb38       0x1c /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
-                0x0800bb54                        . = ALIGN (0x4)
+                0x0800bbb0       0x1c /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
+                0x0800bbcc                        . = ALIGN (0x4)
 
-.ARM.extab      0x0800bb54        0x0
-                0x0800bb54                        . = ALIGN (0x4)
+.ARM.extab      0x0800bbcc        0x0
+                0x0800bbcc                        . = ALIGN (0x4)
  *(.ARM.extab* .gnu.linkonce.armextab.*)
-                0x0800bb54                        . = ALIGN (0x4)
+                0x0800bbcc                        . = ALIGN (0x4)
 
-.ARM            0x0800bb54        0x8
-                0x0800bb54                        . = ALIGN (0x4)
-                0x0800bb54                        __exidx_start = .
+.ARM            0x0800bbcc        0x8
+                0x0800bbcc                        . = ALIGN (0x4)
+                0x0800bbcc                        __exidx_start = .
  *(.ARM.exidx*)
- .ARM.exidx     0x0800bb54        0x8 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
- .ARM.exidx     0x0800bb5c        0x0 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-strlen.o)
+ .ARM.exidx     0x0800bbcc        0x8 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+ .ARM.exidx     0x0800bbd4        0x0 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-strlen.o)
                                   0x8 (size before relaxing)
-                0x0800bb5c                        __exidx_end = .
-                0x0800bb5c                        . = ALIGN (0x4)
+                0x0800bbd4                        __exidx_end = .
+                0x0800bbd4                        . = ALIGN (0x4)
 
-.preinit_array  0x0800bb5c        0x0
-                0x0800bb5c                        . = ALIGN (0x4)
-                0x0800bb5c                        PROVIDE (__preinit_array_start = .)
+.preinit_array  0x0800bbd4        0x0
+                0x0800bbd4                        . = ALIGN (0x4)
+                0x0800bbd4                        PROVIDE (__preinit_array_start = .)
  *(.preinit_array*)
-                0x0800bb5c                        PROVIDE (__preinit_array_end = .)
-                0x0800bb5c                        . = ALIGN (0x4)
+                0x0800bbd4                        PROVIDE (__preinit_array_end = .)
+                0x0800bbd4                        . = ALIGN (0x4)
 
-.init_array     0x0800bb5c        0x4
-                0x0800bb5c                        . = ALIGN (0x4)
-                0x0800bb5c                        PROVIDE (__init_array_start = .)
+.init_array     0x0800bbd4        0x4
+                0x0800bbd4                        . = ALIGN (0x4)
+                0x0800bbd4                        PROVIDE (__init_array_start = .)
  *(SORT_BY_NAME(.init_array.*))
  *(.init_array*)
- .init_array    0x0800bb5c        0x4 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/crtbegin.o
-                0x0800bb60                        PROVIDE (__init_array_end = .)
-                0x0800bb60                        . = ALIGN (0x4)
+ .init_array    0x0800bbd4        0x4 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/crtbegin.o
+                0x0800bbd8                        PROVIDE (__init_array_end = .)
+                0x0800bbd8                        . = ALIGN (0x4)
 
-.fini_array     0x0800bb60        0x4
-                0x0800bb60                        . = ALIGN (0x4)
+.fini_array     0x0800bbd8        0x4
+                0x0800bbd8                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__fini_array_start = .)
  *(SORT_BY_NAME(.fini_array.*))
  *(.fini_array*)
- .fini_array    0x0800bb60        0x4 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/crtbegin.o
+ .fini_array    0x0800bbd8        0x4 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/crtbegin.o
                 [!provide]                        PROVIDE (__fini_array_end = .)
-                0x0800bb64                        . = ALIGN (0x4)
-                0x0800bb64                        _siccmram = LOADADDR (.ccmram)
+                0x0800bbdc                        . = ALIGN (0x4)
+                0x0800bbdc                        _siccmram = LOADADDR (.ccmram)
 
-.rel.dyn        0x0800bb64        0x0
- .rel.iplt      0x0800bb64        0x0 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/crtbegin.o
+.rel.dyn        0x0800bbdc        0x0
+ .rel.iplt      0x0800bbdc        0x0 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/crtbegin.o
 
-.ccmram         0x10000000        0x0 load address 0x0800bb64
+.ccmram         0x10000000     0xea60 load address 0x0800bbdc
                 0x10000000                        . = ALIGN (0x4)
                 0x10000000                        _sccmram = .
  *(.ccmram)
+ .ccmram        0x10000000     0xea60 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
  *(.ccmram*)
-                0x10000000                        . = ALIGN (0x4)
-                0x10000000                        _eccmram = .
-                0x0800bb64                        _sidata = LOADADDR (.data)
+                0x1000ea60                        . = ALIGN (0x4)
+                0x1000ea60                        _eccmram = .
+                0x0801a63c                        _sidata = LOADADDR (.data)
 
-.data           0x20000000      0x54c load address 0x0800bb64
+.data           0x20000000      0x54c load address 0x0801a63c
                 0x20000000                        . = ALIGN (0x4)
                 0x20000000                        _sdata = .
  *(.data)
@@ -7600,10 +7605,10 @@ LOAD /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eab
  *(.RamFunc*)
                 0x2000054c                        . = ALIGN (0x4)
 
-.igot.plt       0x2000054c        0x0 load address 0x0800c0b0
+.igot.plt       0x2000054c        0x0 load address 0x0801ab88
  .igot.plt      0x2000054c        0x0 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/crtbegin.o
 
-.tdata          0x2000054c        0x0 load address 0x0800c0b0
+.tdata          0x2000054c        0x0 load address 0x0801ab88
  *(.tdata .tdata.* .gnu.linkonce.td.*)
                 0x2000054c                        . = ALIGN (0x4)
                 0x2000054c                        _edata = .
@@ -7620,7 +7625,7 @@ LOAD /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eab
                 [!provide]                        PROVIDE (__data_source_end = __tdata_source_end)
                 [!provide]                        PROVIDE (__data_source_size = (__data_source_end - __data_source))
 
-.tbss           0x2000054c        0x0 load address 0x0800c0b0
+.tbss           0x2000054c        0x0 load address 0x0801ab88
                 0x2000054c                        _sbss = .
                 0x2000054c                        __bss_start__ = _sbss
  *(.tbss .tbss.*)
@@ -7637,7 +7642,7 @@ LOAD /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eab
                 [!provide]                        PROVIDE (__arm32_tls_tcb_offset = MAX (0x8, __tls_align))
                 [!provide]                        PROVIDE (__arm64_tls_tcb_offset = MAX (0x10, __tls_align))
 
-.bss            0x2000054c    0x16b2c load address 0x0800c0b0
+.bss            0x2000054c     0x80cc load address 0x0801ab88
  *(.bss)
  .bss           0x2000054c       0x1c /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/crtbegin.o
  *(.bss*)
@@ -7695,38 +7700,38 @@ LOAD /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eab
  *fill*         0x200034ad        0x3 
  .bss.vad_last_energy
                 0x200034b0        0x4 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
- .bss.inference_ring_buffer
-                0x200034b4    0x13880 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
+ .bss.sram_buffer
+                0x200034b4     0x4e20 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
  .bss.inference_ring_write_idx
-                0x20016d34        0x4 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
+                0x200082d4        0x4 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
  .bss.inference_ring_count
-                0x20016d38        0x4 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
+                0x200082d8        0x4 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
  .bss.dump_chunk.0
-                0x20016d3c      0x200 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
+                0x200082dc      0x200 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
  .bss.LT_Initialization
-                0x20016f3c        0x1 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
- *fill*         0x20016f3d        0x3 
- .bss.__sf      0x20016f40      0x138 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-findfp.o)
-                0x20016f40                __sf
+                0x200084dc        0x1 /home/quang/stm32prj/407/Opensesame/cmake/stm32cubemx/../../Middlewares/ST/STM32_Audio/Addons/PDM/Lib/libPDMFilter_CM4_GCC_wc32.a(pdm_filter.o)
+ *fill*         0x200084dd        0x3 
+ .bss.__sf      0x200084e0      0x138 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-findfp.o)
+                0x200084e0                __sf
  *(COMMON)
-                0x20017078                        . = ALIGN (0x4)
-                0x20017078                        _ebss = .
-                0x20017078                        __bss_end__ = _ebss
+                0x20008618                        . = ALIGN (0x4)
+                0x20008618                        _ebss = .
+                0x20008618                        __bss_end__ = _ebss
                 [!provide]                        PROVIDE (__bss_end = .)
                 [!provide]                        PROVIDE (__non_tls_bss_start = ADDR (.bss))
                 [!provide]                        PROVIDE (__bss_start = __tbss_start)
                 [!provide]                        PROVIDE (__bss_size = (__bss_end - __bss_start))
 
 ._user_heap_stack
-                0x20017078     0x1000 load address 0x0800c0b0
-                0x20017078                        . = ALIGN (0x8)
+                0x20008618     0x1000 load address 0x0801ab88
+                0x20008618                        . = ALIGN (0x8)
                 [!provide]                        PROVIDE (end = .)
-                0x20017078                        PROVIDE (_end = .)
-                0x20017878                        . = (. + _Min_Heap_Size)
- *fill*         0x20017078      0x800 
-                0x20018078                        . = (. + _Min_Stack_Size)
- *fill*         0x20017878      0x800 
-                0x20018078                        . = ALIGN (0x8)
+                0x20008618                        PROVIDE (_end = .)
+                0x20008e18                        . = (. + _Min_Heap_Size)
+ *fill*         0x20008618      0x800 
+                0x20009618                        . = (. + _Min_Stack_Size)
+ *fill*         0x20008e18      0x800 
+                0x20009618                        . = ALIGN (0x8)
 
 /DISCARD/
  libc.a:*(*)
@@ -7890,7 +7895,7 @@ LOAD linker stubs
  .comment       0x000000be       0x44 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-errno.o)
  .comment       0x000000be       0x44 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-init.o)
 
-.debug_info     0x00000000    0x19cd0
+.debug_info     0x00000000    0x19d47
  .debug_info    0x00000000      0x512 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f4xx.c.obj
  .debug_info    0x00000512     0x299d cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.c.obj
  .debug_info    0x00002eaf     0x14db cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.c.obj
@@ -7924,15 +7929,15 @@ LOAD linker stubs
  .debug_info    0x00016289      0x269 CMakeFiles/Opensesame.dir/Core/Src/stm32f4xx_hal_msp.c.obj
  .debug_info    0x000164f2      0xbee CMakeFiles/Opensesame.dir/Core/Src/stm32f4xx_hal_timebase_tim.c.obj
  .debug_info    0x000170e0       0x30 CMakeFiles/Opensesame.dir/startup_stm32f407xx.s.obj
- .debug_info    0x00017110      0xbdc CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
- .debug_info    0x00017cec      0xfb8 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-findfp.o)
- .debug_info    0x00018ca4       0xe0 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-memset.o)
- .debug_info    0x00018d84      0x715 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-impure.o)
- .debug_info    0x00019499      0x6fb /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-errno.o)
- .debug_info    0x00019b94      0x10b /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-init.o)
- .debug_info    0x00019c9f       0x31 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-strlen.o)
+ .debug_info    0x00017110      0xc53 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
+ .debug_info    0x00017d63      0xfb8 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-findfp.o)
+ .debug_info    0x00018d1b       0xe0 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-memset.o)
+ .debug_info    0x00018dfb      0x715 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-impure.o)
+ .debug_info    0x00019510      0x6fb /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-errno.o)
+ .debug_info    0x00019c0b      0x10b /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-init.o)
+ .debug_info    0x00019d16       0x31 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-strlen.o)
 
-.debug_abbrev   0x00000000     0x4dfd
+.debug_abbrev   0x00000000     0x4e11
  .debug_abbrev  0x00000000      0x11a cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f4xx.c.obj
  .debug_abbrev  0x0000011a      0x278 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.c.obj
  .debug_abbrev  0x00000392      0x283 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.c.obj
@@ -7966,15 +7971,15 @@ LOAD linker stubs
  .debug_abbrev  0x00003fce       0xd8 CMakeFiles/Opensesame.dir/Core/Src/stm32f4xx_hal_msp.c.obj
  .debug_abbrev  0x000040a6      0x1f4 CMakeFiles/Opensesame.dir/Core/Src/stm32f4xx_hal_timebase_tim.c.obj
  .debug_abbrev  0x0000429a       0x24 CMakeFiles/Opensesame.dir/startup_stm32f407xx.s.obj
- .debug_abbrev  0x000042be      0x2e5 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
- .debug_abbrev  0x000045a3      0x424 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-findfp.o)
- .debug_abbrev  0x000049c7       0x9e /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-memset.o)
- .debug_abbrev  0x00004a65      0x149 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-impure.o)
- .debug_abbrev  0x00004bae      0x15e /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-errno.o)
- .debug_abbrev  0x00004d0c       0xc9 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-init.o)
- .debug_abbrev  0x00004dd5       0x28 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-strlen.o)
+ .debug_abbrev  0x000042be      0x2f9 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
+ .debug_abbrev  0x000045b7      0x424 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-findfp.o)
+ .debug_abbrev  0x000049db       0x9e /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-memset.o)
+ .debug_abbrev  0x00004a79      0x149 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-impure.o)
+ .debug_abbrev  0x00004bc2      0x15e /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-errno.o)
+ .debug_abbrev  0x00004d20       0xc9 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-init.o)
+ .debug_abbrev  0x00004de9       0x28 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-strlen.o)
 
-.debug_aranges  0x00000000     0x15f0
+.debug_aranges  0x00000000     0x1600
  .debug_aranges
                 0x00000000       0x28 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f4xx.c.obj
  .debug_aranges
@@ -8042,22 +8047,22 @@ LOAD linker stubs
  .debug_aranges
                 0x00001438       0x28 CMakeFiles/Opensesame.dir/startup_stm32f407xx.s.obj
  .debug_aranges
-                0x00001460       0x80 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
+                0x00001460       0x90 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
  .debug_aranges
-                0x000014e0       0x78 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-findfp.o)
+                0x000014f0       0x78 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-findfp.o)
  .debug_aranges
-                0x00001558       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-memset.o)
+                0x00001568       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-memset.o)
  .debug_aranges
-                0x00001578       0x18 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-impure.o)
+                0x00001588       0x18 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-impure.o)
  .debug_aranges
-                0x00001590       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-errno.o)
+                0x000015a0       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-errno.o)
  .debug_aranges
-                0x000015b0       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-init.o)
+                0x000015c0       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-init.o)
  .debug_aranges
-                0x000015d0       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-strlen.o)
+                0x000015e0       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-strlen.o)
 
 .debug_rnglists
-                0x00000000     0x1083
+                0x00000000     0x108e
  .debug_rnglists
                 0x00000000       0x1a cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f4xx.c.obj
  .debug_rnglists
@@ -8125,17 +8130,17 @@ LOAD linker stubs
  .debug_rnglists
                 0x00000f48       0x19 CMakeFiles/Opensesame.dir/startup_stm32f407xx.s.obj
  .debug_rnglists
-                0x00000f61       0x6c CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
+                0x00000f61       0x77 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
  .debug_rnglists
-                0x00000fcd       0x7d /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-findfp.o)
+                0x00000fd8       0x7d /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-findfp.o)
  .debug_rnglists
-                0x0000104a       0x13 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-memset.o)
+                0x00001055       0x13 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-memset.o)
  .debug_rnglists
-                0x0000105d       0x13 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-errno.o)
+                0x00001068       0x13 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-errno.o)
  .debug_rnglists
-                0x00001070       0x13 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-init.o)
+                0x0000107b       0x13 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-init.o)
 
-.debug_macro    0x00000000    0x2636c
+.debug_macro    0x00000000    0x26378
  .debug_macro   0x00000000      0x22f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f4xx.c.obj
  .debug_macro   0x0000022f      0xad8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f4xx.c.obj
  .debug_macro   0x00000d07       0x2e cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f4xx.c.obj
@@ -8254,9 +8259,9 @@ LOAD linker stubs
  .debug_macro   0x00025872      0x257 CMakeFiles/Opensesame.dir/Core/Src/stm32f4xx_it.c.obj
  .debug_macro   0x00025ac9      0x23e CMakeFiles/Opensesame.dir/Core/Src/stm32f4xx_hal_msp.c.obj
  .debug_macro   0x00025d07      0x22f CMakeFiles/Opensesame.dir/Core/Src/stm32f4xx_hal_timebase_tim.c.obj
- .debug_macro   0x00025f36      0x436 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
+ .debug_macro   0x00025f36      0x442 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
 
-.debug_line     0x00000000    0x1d198
+.debug_line     0x00000000    0x1d1da
  .debug_line    0x00000000      0x796 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f4xx.c.obj
  .debug_line    0x00000796     0x378d cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.c.obj
  .debug_line    0x00003f23     0x1972 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.c.obj
@@ -8290,58 +8295,58 @@ LOAD linker stubs
  .debug_line    0x0001a833      0x720 CMakeFiles/Opensesame.dir/Core/Src/stm32f4xx_hal_msp.c.obj
  .debug_line    0x0001af53      0x79e CMakeFiles/Opensesame.dir/Core/Src/stm32f4xx_hal_timebase_tim.c.obj
  .debug_line    0x0001b6f1       0x7a CMakeFiles/Opensesame.dir/startup_stm32f407xx.s.obj
- .debug_line    0x0001b76b      0xe3f CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
- .debug_line    0x0001c5aa      0x5d1 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-findfp.o)
- .debug_line    0x0001cb7b      0x17e /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-memset.o)
- .debug_line    0x0001ccf9      0x163 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-impure.o)
- .debug_line    0x0001ce5c      0x185 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-errno.o)
- .debug_line    0x0001cfe1      0x168 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-init.o)
- .debug_line    0x0001d149       0x4f /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-strlen.o)
+ .debug_line    0x0001b76b      0xe81 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
+ .debug_line    0x0001c5ec      0x5d1 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-findfp.o)
+ .debug_line    0x0001cbbd      0x17e /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-memset.o)
+ .debug_line    0x0001cd3b      0x163 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-impure.o)
+ .debug_line    0x0001ce9e      0x185 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-errno.o)
+ .debug_line    0x0001d023      0x168 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-init.o)
+ .debug_line    0x0001d18b       0x4f /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-strlen.o)
 
-.debug_str      0x00000000    0xd3261
- .debug_str     0x00000000    0xd3261 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f4xx.c.obj
+.debug_str      0x00000000    0xd32b5
+ .debug_str     0x00000000    0xd32b5 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f4xx.c.obj
                               0xc7c1d (size before relaxing)
- .debug_str     0x000d3261    0xc8fa7 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.c.obj
- .debug_str     0x000d3261    0xc87b3 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.c.obj
- .debug_str     0x000d3261    0xc86fb cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pcd.c.obj
- .debug_str     0x000d3261    0xc7feb cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pcd_ex.c.obj
- .debug_str     0x000d3261    0xc85d6 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_ll_usb.c.obj
- .debug_str     0x000d3261    0xc8051 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.c.obj
- .debug_str     0x000d3261    0xc7d6f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c.obj
- .debug_str     0x000d3261    0xc7d98 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.c.obj
- .debug_str     0x000d3261    0xc8037 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.c.obj
- .debug_str     0x000d3261    0xc851d cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.c.obj
- .debug_str     0x000d3261    0xc87a1 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.c.obj
- .debug_str     0x000d3261    0xc7c4b cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_crc.c.obj
- .debug_str     0x000d3261    0xc820e cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2s.c.obj
- .debug_str     0x000d3261    0xc8110 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2s_ex.c.obj
- .debug_str     0x000d3261    0xcc5f1 cmake/stm32cubemx/CMakeFiles/USB_Device_Library.dir/__/__/Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_core.c.obj
- .debug_str     0x000d3261    0xcc41c cmake/stm32cubemx/CMakeFiles/USB_Device_Library.dir/__/__/Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c.obj
- .debug_str     0x000d3261    0xcc2f1 cmake/stm32cubemx/CMakeFiles/USB_Device_Library.dir/__/__/Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ioreq.c.obj
- .debug_str     0x000d3261    0xccc91 cmake/stm32cubemx/CMakeFiles/USB_Device_Library.dir/__/__/Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c.obj
- .debug_str     0x000d3261    0xc8579 CMakeFiles/Opensesame.dir/PDM2PCM/App/pdm2pcm.c.obj
- .debug_str     0x000d3261    0xcd4e6 CMakeFiles/Opensesame.dir/USB_DEVICE/Target/usbd_conf.c.obj
- .debug_str     0x000d3261    0xcc6a4 CMakeFiles/Opensesame.dir/USB_DEVICE/App/usb_device.c.obj
- .debug_str     0x000d3261    0xcc1e9 CMakeFiles/Opensesame.dir/USB_DEVICE/App/usbd_desc.c.obj
- .debug_str     0x000d3261    0xcc6e4 CMakeFiles/Opensesame.dir/USB_DEVICE/App/usbd_cdc_if.c.obj
- .debug_str     0x000d3261    0xcca6e CMakeFiles/Opensesame.dir/Core/Src/main.c.obj
- .debug_str     0x000d3261    0xc8252 CMakeFiles/Opensesame.dir/Core/Src/gpio.c.obj
- .debug_str     0x000d3261    0xc82f0 CMakeFiles/Opensesame.dir/Core/Src/crc.c.obj
- .debug_str     0x000d3261    0xc8692 CMakeFiles/Opensesame.dir/Core/Src/dma.c.obj
- .debug_str     0x000d3261    0xc8780 CMakeFiles/Opensesame.dir/Core/Src/i2s.c.obj
- .debug_str     0x000d3261    0xc8ca2 CMakeFiles/Opensesame.dir/Core/Src/stm32f4xx_it.c.obj
- .debug_str     0x000d3261    0xc8175 CMakeFiles/Opensesame.dir/Core/Src/stm32f4xx_hal_msp.c.obj
- .debug_str     0x000d3261    0xc8714 CMakeFiles/Opensesame.dir/Core/Src/stm32f4xx_hal_timebase_tim.c.obj
- .debug_str     0x000d3261       0x86 CMakeFiles/Opensesame.dir/startup_stm32f407xx.s.obj
- .debug_str     0x000d3261    0xccda0 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
- .debug_str     0x000d3261      0x7b4 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-findfp.o)
- .debug_str     0x000d3261      0x211 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-memset.o)
- .debug_str     0x000d3261      0x531 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-impure.o)
- .debug_str     0x000d3261      0x52b /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-errno.o)
- .debug_str     0x000d3261      0x272 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-init.o)
- .debug_str     0x000d3261       0xf3 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-strlen.o)
+ .debug_str     0x000d32b5    0xc8fa7 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.c.obj
+ .debug_str     0x000d32b5    0xc87b3 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.c.obj
+ .debug_str     0x000d32b5    0xc86fb cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pcd.c.obj
+ .debug_str     0x000d32b5    0xc7feb cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pcd_ex.c.obj
+ .debug_str     0x000d32b5    0xc85d6 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_ll_usb.c.obj
+ .debug_str     0x000d32b5    0xc8051 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.c.obj
+ .debug_str     0x000d32b5    0xc7d6f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c.obj
+ .debug_str     0x000d32b5    0xc7d98 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.c.obj
+ .debug_str     0x000d32b5    0xc8037 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.c.obj
+ .debug_str     0x000d32b5    0xc851d cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.c.obj
+ .debug_str     0x000d32b5    0xc87a1 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.c.obj
+ .debug_str     0x000d32b5    0xc7c4b cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_crc.c.obj
+ .debug_str     0x000d32b5    0xc820e cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2s.c.obj
+ .debug_str     0x000d32b5    0xc8110 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2s_ex.c.obj
+ .debug_str     0x000d32b5    0xcc5f1 cmake/stm32cubemx/CMakeFiles/USB_Device_Library.dir/__/__/Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_core.c.obj
+ .debug_str     0x000d32b5    0xcc41c cmake/stm32cubemx/CMakeFiles/USB_Device_Library.dir/__/__/Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c.obj
+ .debug_str     0x000d32b5    0xcc2f1 cmake/stm32cubemx/CMakeFiles/USB_Device_Library.dir/__/__/Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ioreq.c.obj
+ .debug_str     0x000d32b5    0xccc91 cmake/stm32cubemx/CMakeFiles/USB_Device_Library.dir/__/__/Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c.obj
+ .debug_str     0x000d32b5    0xc8579 CMakeFiles/Opensesame.dir/PDM2PCM/App/pdm2pcm.c.obj
+ .debug_str     0x000d32b5    0xcd4e6 CMakeFiles/Opensesame.dir/USB_DEVICE/Target/usbd_conf.c.obj
+ .debug_str     0x000d32b5    0xcc6a4 CMakeFiles/Opensesame.dir/USB_DEVICE/App/usb_device.c.obj
+ .debug_str     0x000d32b5    0xcc1e9 CMakeFiles/Opensesame.dir/USB_DEVICE/App/usbd_desc.c.obj
+ .debug_str     0x000d32b5    0xcc6e4 CMakeFiles/Opensesame.dir/USB_DEVICE/App/usbd_cdc_if.c.obj
+ .debug_str     0x000d32b5    0xcca6e CMakeFiles/Opensesame.dir/Core/Src/main.c.obj
+ .debug_str     0x000d32b5    0xc8252 CMakeFiles/Opensesame.dir/Core/Src/gpio.c.obj
+ .debug_str     0x000d32b5    0xc82f0 CMakeFiles/Opensesame.dir/Core/Src/crc.c.obj
+ .debug_str     0x000d32b5    0xc8692 CMakeFiles/Opensesame.dir/Core/Src/dma.c.obj
+ .debug_str     0x000d32b5    0xc8780 CMakeFiles/Opensesame.dir/Core/Src/i2s.c.obj
+ .debug_str     0x000d32b5    0xc8ca2 CMakeFiles/Opensesame.dir/Core/Src/stm32f4xx_it.c.obj
+ .debug_str     0x000d32b5    0xc8175 CMakeFiles/Opensesame.dir/Core/Src/stm32f4xx_hal_msp.c.obj
+ .debug_str     0x000d32b5    0xc8714 CMakeFiles/Opensesame.dir/Core/Src/stm32f4xx_hal_timebase_tim.c.obj
+ .debug_str     0x000d32b5       0x86 CMakeFiles/Opensesame.dir/startup_stm32f407xx.s.obj
+ .debug_str     0x000d32b5    0xccdf4 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
+ .debug_str     0x000d32b5      0x7b4 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-findfp.o)
+ .debug_str     0x000d32b5      0x211 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-memset.o)
+ .debug_str     0x000d32b5      0x531 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-impure.o)
+ .debug_str     0x000d32b5      0x52b /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-errno.o)
+ .debug_str     0x000d32b5      0x272 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-init.o)
+ .debug_str     0x000d32b5       0xf3 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-strlen.o)
 
-.debug_frame    0x00000000     0x53ec
+.debug_frame    0x00000000     0x5434
  .debug_frame   0x00000000       0x50 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f4xx.c.obj
  .debug_frame   0x00000050     0x10f0 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.c.obj
  .debug_frame   0x00001140      0x600 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.c.obj
@@ -8374,22 +8379,22 @@ LOAD linker stubs
  .debug_frame   0x00004bcc      0x194 CMakeFiles/Opensesame.dir/Core/Src/stm32f4xx_it.c.obj
  .debug_frame   0x00004d60       0x34 CMakeFiles/Opensesame.dir/Core/Src/stm32f4xx_hal_msp.c.obj
  .debug_frame   0x00004d94       0x6c CMakeFiles/Opensesame.dir/Core/Src/stm32f4xx_hal_timebase_tim.c.obj
- .debug_frame   0x00004e00      0x1b0 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
- .debug_frame   0x00004fb0       0x44 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_pow.o)
- .debug_frame   0x00004ff4       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_finite.o)
- .debug_frame   0x00005014       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_round.o)
- .debug_frame   0x00005034       0xa0 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_pow.o)
- .debug_frame   0x000050d4       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fabs.o)
- .debug_frame   0x000050f4       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_scalbn.o)
- .debug_frame   0x00005114       0x88 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-math_errf.o)
- .debug_frame   0x0000519c       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_sqrt.o)
- .debug_frame   0x000051bc       0x2c /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
- .debug_frame   0x000051e8       0x34 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
- .debug_frame   0x0000521c      0x144 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-findfp.o)
- .debug_frame   0x00005360       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-memset.o)
- .debug_frame   0x00005380       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-errno.o)
- .debug_frame   0x000053a0       0x2c /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-init.o)
- .debug_frame   0x000053cc       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-strlen.o)
+ .debug_frame   0x00004e00      0x1f8 CMakeFiles/Opensesame.dir/Core/Src/audio_pipeline.c.obj
+ .debug_frame   0x00004ff8       0x44 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_pow.o)
+ .debug_frame   0x0000503c       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_finite.o)
+ .debug_frame   0x0000505c       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_round.o)
+ .debug_frame   0x0000507c       0xa0 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_pow.o)
+ .debug_frame   0x0000511c       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fabs.o)
+ .debug_frame   0x0000513c       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_scalbn.o)
+ .debug_frame   0x0000515c       0x88 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-math_errf.o)
+ .debug_frame   0x000051e4       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_sqrt.o)
+ .debug_frame   0x00005204       0x2c /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .debug_frame   0x00005230       0x34 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+ .debug_frame   0x00005264      0x144 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-findfp.o)
+ .debug_frame   0x000053a8       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-memset.o)
+ .debug_frame   0x000053c8       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-errno.o)
+ .debug_frame   0x000053e8       0x2c /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-init.o)
+ .debug_frame   0x00005414       0x20 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg_nano.a(libc_a-strlen.o)
 
 .debug_line_str
                 0x00000000      0x148

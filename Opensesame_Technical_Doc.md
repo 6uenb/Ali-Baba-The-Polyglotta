@@ -28,7 +28,7 @@ MP45DT02 (PDM)
     ↓ I2S2 + DMA Circular
 PDM → PCM conversion (libPDMFilter)
     ↓ 16kHz, 16-bit
-High-pass filter (IIR biquad, cutoff ~80Hz)
+High-pass filter (IIR biquad, cutoff 150Hz)
     ↓
 VAD — Speech Activity Detection (energy threshold)
     ↓ chỉ pass khi có tiếng người
@@ -194,7 +194,8 @@ HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0); // 1 = pressed
 
 ```
 RAM 192KB phân bổ:
-  inference_buffer[40000] × 2 bytes = 80KB  → đặt tại CCMRAM
+  ccm_buffer[30000] × 2 bytes = 60KB     → đặt tại CCMRAM (CPU-coupled, truy cập cực nhanh)
+  sram_buffer[10000] × 2 bytes = 20KB    → đặt tại SRAM1 (chứa phần còn lại của đệm vòng)
   Edge Impulse model weights              ≈ 50-80KB  → Flash
   USB CDC stack + heap                    ≈ 8KB
   PDM buffer[2048] × 2 bytes             = 4KB
@@ -202,11 +203,13 @@ RAM 192KB phân bổ:
   Stack + các biến khác                  ≈ 10KB
 ```
 
-> **Quan trọng:** `inference_buffer` phải đặt tại CCMRAM (64KB riêng biệt, CPU access only, không qua DMA):
-```c
-__attribute__((section(".ccmram")))
-int16_t inference_buffer[40000];
-```
+> **Tối ưu hóa Phân bổ RAM (CCMRAM + SRAM1)**:
+> Vì tổng kích thước bộ đệm vòng 2.5s là 40,000 mẫu (`80 KB`), trong khi vùng nhớ CCMRAM chỉ có tối đa `64 KB`, bộ đệm được chia thành hai phần ghép ảo:
+> 1. `ccm_buffer[30000]` (`60 KB`) được đặt tại vùng nhớ tốc độ cao **CCMRAM** (vẫn chừa lại 4 KB trống phòng hờ cho CPU).
+> 2. `sram_buffer[10000]` (`20 KB`) đặt tại **SRAM1**.
+> 
+> Việc này giảm tải dung lượng SRAM1 tiêu thụ từ 80 KB xuống chỉ còn **20 KB**, giải phóng 60 KB SRAM1 cho Stack, Heap, và USB CDC, đảm bảo an toàn tuyệt đối chống crash hệ thống.
+> Người dùng (Edge Impulse) truy cập dữ liệu liền mạch thông qua hàm ánh xạ ảo `audio_ring_buffer_get_sample()`.
 
 ### Thông số audio buffer
 
@@ -352,20 +355,15 @@ void HAL_I2S_RxHalfCpltCallback(void) {
 }
 ```
 
-### 2. VAD phải tự implement — Edge Impulse không có sẵn
+### 2. VAD và High-pass Filter đã được tích lũy vào audio_pipeline
 
-```c
-// Energy-based VAD đơn giản, đủ dùng
-int16_t is_speech(int16_t *pcm, int len) {
-    int32_t energy = 0;
-    for (int i = 0; i < len; i++)
-        energy += abs(pcm[i]);
-    energy /= len;
-    return energy > VAD_THRESHOLD; // tune thực nghiệm
-}
-```
-
-> VAD_THRESHOLD không có giá trị cố định — phải đo energy level của mic trong môi trường thực tế rồi mới set.
+* **High-pass Filter**: Thiết lập tần số cắt $F_c = 150\text{ Hz}$ để lọc bỏ nhiễu rung cơ học và tiếng ù nền ở đáy.
+  * Các hệ số Butterworth bậc 2:
+    * `IIR_B0 = 0.95920315f`, `IIR_B1 = -1.91840630f`, `IIR_B2 = 0.95920315f`
+    * `IIR_A1 = 1.91674122f`, `IIR_A2 = -0.92007138f`
+* **VAD (Voice Activity Detection)**: Tính năng lượng trung bình biên độ tuyệt đối trên mỗi khối 128 mẫu và kiểm tra theo ngưỡng thực nghiệm:
+  * `VAD_THRESHOLD = 1000` (được tune dựa trên thực tế nhiễu nền phòng ~800 và tiếng nói ~1000-10000).
+  * `VAD_HANGOVER_BLOCKS = 50` (khoảng 400ms trễ để giữ LED Cam PD13 sáng ổn định giữa các âm tiết).
 
 ### 3. Thứ tự init trong main.c
 
