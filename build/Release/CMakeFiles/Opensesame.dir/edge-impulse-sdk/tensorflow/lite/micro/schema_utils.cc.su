@@ -1,0 +1,2 @@
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/schema_utils.cc:45:17:tflite::BuiltinOperator tflite::GetBuiltinCode(const OperatorCode*)	8	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/schema_utils.cc:54:17:tflite::BuiltinOperator tflite::GetBuiltinCode(const OperatorCodeT*)	8	static

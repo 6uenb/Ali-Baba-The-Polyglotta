@@ -1,0 +1,2 @@
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/neg.cc:30:14:TfLiteStatus tflite::{anonymous}::Eval(TfLiteContext*, TfLiteNode*)	72	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/neg.cc:53:20:TfLiteRegistration tflite::Register_NEG()	16	static

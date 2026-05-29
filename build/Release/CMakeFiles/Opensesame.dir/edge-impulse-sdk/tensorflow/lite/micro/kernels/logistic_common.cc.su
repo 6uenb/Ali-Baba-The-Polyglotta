@@ -1,0 +1,2 @@
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/logistic_common.cc:32:14:TfLiteStatus tflite::CalculateArithmeticOpDataLogistic(TfLiteContext*, TfLiteNode*, OpDataLogistic*)	64	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/logistic_common.cc:112:14:TfLiteStatus tflite::LogisticPrepare(TfLiteContext*, TfLiteNode*)	8	static

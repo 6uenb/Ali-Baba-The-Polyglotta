@@ -1,0 +1,2 @@
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/CMSIS/NN/Source/ConvolutionFunctions/arm_depthwise_conv_s8_opt.c:447:9:arm_depthwise_conv_s8_opt_get_buffer_size	0	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/CMSIS/NN/Source/ConvolutionFunctions/arm_depthwise_conv_s8_opt.c:53:21:arm_depthwise_conv_s8_opt	264	static,ignoring_inline_asm

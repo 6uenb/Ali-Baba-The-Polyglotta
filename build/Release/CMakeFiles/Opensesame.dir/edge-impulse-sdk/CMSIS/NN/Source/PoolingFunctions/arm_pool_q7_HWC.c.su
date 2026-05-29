@@ -1,0 +1,4 @@
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/CMSIS/NN/Source/PoolingFunctions/arm_pool_q7_HWC.c:54:13:compare_and_replace_if_larger_q7	24	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/CMSIS/NN/Source/PoolingFunctions/arm_pool_q7_HWC.c:98:13:accumulate_q7_to_q15	20	static,ignoring_inline_asm
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/CMSIS/NN/Source/PoolingFunctions/arm_pool_q7_HWC.c:172:6:arm_maxpool_q7_HWC	72	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/CMSIS/NN/Source/PoolingFunctions/arm_pool_q7_HWC.c:328:6:arm_avepool_q7_HWC	72	static

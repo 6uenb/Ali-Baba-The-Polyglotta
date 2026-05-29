@@ -1,0 +1,6 @@
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/kernels/internal/runtime_shape.h:99:3:tflite::RuntimeShape::RuntimeShape(int, const tflite::RuntimeShape&, int)	24	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/kernels/internal/common.h:960:12:int tflite::SubscriptToIndex(const NdArrayDesc<4>&, int, int, int, int)	16	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/prelu_common.cc:28:14:TfLiteStatus tflite::CalculatePreluParams(const TfLiteTensor*, const TfLiteTensor*, TfLiteTensor*, PreluParams*)	48	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/prelu_common.cc:83:14:TfLiteStatus tflite::PreluPrepare(TfLiteContext*, TfLiteNode*)	40	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/kernels/internal/common.h:1042:13:void tflite::CopyDimsToDesc(const RuntimeShape&, NdArrayDesc<N>*) [with int N = 4]	16	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/prelu_common.cc:50:6:void tflite::BroadcastPrelu4DSlowFloat(const RuntimeShape&, const float*, const RuntimeShape&, const float*, const RuntimeShape&, float*)	224	static

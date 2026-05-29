@@ -470,3 +470,32 @@ Bước 6: State machine và output
 | `CMakeLists.txt` | Cần chỉnh thủ công sau generate |
 
 > `AlibabaProject.ioc` có lỗi: I2S clock sai (96MHz thay vì 51.2MHz), dùng FreeRTOS over-engineered, audio frequency error -0.26%. **Không dùng lại.**
+
+---
+
+## Các cải tiến kỹ thuật quan trọng (Step 5 — Tích hợp & Chẩn đoán)
+
+Trong quá trình tích hợp mô hình nhận diện giọng nói và vận hành thử nghiệm trên phần cứng STM32F407, các cải tiến kỹ thuật sau đã được triển khai để giải quyết triệt để lỗi mất dữ liệu và xung đột cổng:
+
+### 1. Di chuyển xử lý âm thanh vào ngắt DMA (Interrupt-driven DSP Pipeline)
+*   **Vấn đề:** Quá trình tính toán trích xuất MFCC và chạy mô hình mạng nơ-ron mất khoảng 130ms trên luồng chính (`main loop`). Trong khoảng thời gian này, ngắt DMA microphone xảy ra liên tiếp mỗi 16ms nhưng không được giải mã kịp thời ở luồng chính, gây mất khoảng 8 khối dữ liệu âm thanh liên tiếp (~128ms). Dữ liệu trong Ring Buffer bị "thủng" lỗ chỗ, khiến mô hình chỉ nhận diện ra nhiễu (`noise`/`unknown`) và liên tục phạt đèn đỏ.
+*   **Cải tiến:** Di chuyển toàn bộ pipeline xử lý bao gồm: giải mã PDM sang PCM (`MX_PDM2PCM_ProcessHalf`), lọc thông cao IIR 150Hz, chạy thuật toán VAD, và đẩy dữ liệu vào Ring Buffer vào **trực tiếp trong các hàm ngắt của DMA** (`audio_pdm_half_callback` và `audio_pdm_full_callback`).
+*   **Hiệu quả:** Xử lý ngắt chỉ mất ~0.3ms. Khi ngắt xảy ra, nó sẽ tạm dừng (preempt) quá trình tính toán mô hình để nạp dữ liệu âm thanh mới liên tục vào Ring Buffer. Đảm bảo **tỷ lệ mất gói âm thanh là 0% (0% packet drop)**.
+
+### 2. Bộ máy trạng thái (State Machine) & Cơ chế phạt chống Spam (Lockout Penalty)
+Hệ thống sử dụng 4 đèn LED và 1 nút bấm để vận hành thiết bị như ổ khóa thông minh:
+*   **LED Xanh lá (PD12 / LD4 - OPEN):** Biểu thị trạng thái cửa. Sáng = Cửa mở, Tắt = Cửa đóng.
+*   **LED Cam (PD13 / LD3 - VAD):** Sáng khi VAD phát hiện có giọng nói lớn hơn ngưỡng năng lượng thực nghiệm.
+*   **LED Xanh dương (PD15 / LD6 - DMA):** Nhấp nháy theo chu kỳ ngắt DMA để báo hiệu hệ thống mic hoạt động bình thường.
+*   **LED Đỏ (PD14 / LD5 - LOCKOUT):** Biểu thị trạng thái phạt chống spam dò khóa.
+*   **Cơ chế hoạt động:**
+    1.  *Khởi động:* Cửa đóng (LED Xanh lá tắt). Hệ thống lắng nghe âm thanh.
+    2.  *Nhận diện đúng (>= 85%):* Cửa mở (LED Xanh lá bật sáng), dừng nhận diện và giữ trạng thái mở vô thời hạn. Gửi gói dump âm thanh thành công về PC qua USB.
+    3.  *Nút User Button (PA0):* Khi nhấn nút xanh lam này trên kit, cửa sẽ được khóa lại (LED Xanh lá tắt).
+    4.  *Phạt sai liên tiếp (Penalty Lockout):* Mỗi lần nhận diện sai hoặc nghi ngờ (< 85%), bộ đếm lỗi tăng 1. Nếu tích lũy đủ **5 lần lỗi liên tục**, hệ thống chuyển sang trạng thái phạt: **LED Đỏ sáng liên tục trong 3 giây** và khóa hoàn toàn nhận diện. Hết 3 giây, LED Đỏ tắt và reset bộ đếm lỗi về 0.
+
+### 3. Giao thức truyền dữ liệu âm thanh WAV tự động & Quét cổng Serial thông minh
+*   **Giao thức đóng khung dữ liệu nhị phân (Binary Framing Protocol):** Khi nhận diện đạt độ tự tin >= 50%, vi điều khiển sẽ gửi Header `START_AUDIO_DUMP:<scores>:<samples_count>\n`, tiếp theo là 80,000 bytes dữ liệu PCM 16-bit thô chia thành các gói nhỏ 512 bytes gửi không chặn (non-blocking) qua USB, kết thúc bằng `\nEND_AUDIO_DUMP\n`.
+*   **Nhận dạng USB tự động phía PC:** Cập nhật script `monitor_inference.py` sử dụng thư viện `pyserial` để quét cổng phần cứng. Script tự động quét và kết nối chính xác vào cổng **STM32 Virtual ComPort** (`/dev/ttyACM1` có VID: 1155, PID: 22336), thay vì bị nhầm lẫn kết nối vào cổng mạch nạp ST-Link (`/dev/ttyACM0`).
+*   **Trích xuất WAV tự động:** Khi nhận được tín hiệu dump nhị phân, script Python tự động lưu thành file âm thanh dạng `.wav` chuẩn mono 16kHz 16-bit vào thư mục `inferences/confident/` (nếu >=85%) hoặc `inferences/uncertain/` (nếu từ 50% - 84%) để phục vụ phân tích chất lượng âm thanh ngoại tuyến. Dưới 50% điểm số sẽ không dump để tiết kiệm băng thông USB.
+

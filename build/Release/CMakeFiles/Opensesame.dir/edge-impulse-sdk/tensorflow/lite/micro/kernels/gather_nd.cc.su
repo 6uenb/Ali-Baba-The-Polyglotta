@@ -1,0 +1,3 @@
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/gather_nd.cc:31:14:TfLiteStatus tflite::{anonymous}::Prepare(TfLiteContext*, TfLiteNode*)	64	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/gather_nd.cc:188:14:TfLiteStatus tflite::{anonymous}::Eval(TfLiteContext*, TfLiteNode*)	80	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/gather_nd.cc:208:20:TfLiteRegistration tflite::Register_GATHER_ND()	16	static

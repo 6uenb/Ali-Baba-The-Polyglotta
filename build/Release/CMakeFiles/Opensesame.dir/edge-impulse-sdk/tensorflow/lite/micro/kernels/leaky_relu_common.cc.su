@@ -1,0 +1,2 @@
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/leaky_relu_common.cc:31:14:TfLiteStatus tflite::CalculateOpDataLeakyRelu(TfLiteContext*, TfLiteNode*)	48	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/leaky_relu_common.cc:74:14:TfLiteStatus tflite::LeakyReluPrepare(TfLiteContext*, TfLiteNode*)	0	static

@@ -1,0 +1,2 @@
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/CMSIS/NN/Source/PoolingFunctions/arm_avgpool_s16.c:75:21:arm_avgpool_s16	136	static,ignoring_inline_asm
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/CMSIS/NN/Source/PoolingFunctions/arm_avgpool_s16.c:296:9:arm_avgpool_s16_get_buffer_size	0	static

@@ -91,10 +91,9 @@ set(MX_LINK_DIRS
 # Project static libraries
 set(MX_LINK_LIBS  
 	:libPDMFilter_CM4_GCC_wc32.a 
-	:libPDMFilter_CM4_IAR_wc32.a
     STM32_Drivers
     ${TOOLCHAIN_LINK_LIBRARIES}
-    USB_Device_Library	
+    USB_Device_Library	
 )
 # Interface library for includes and symbols
 add_library(stm32cubemx INTERFACE)

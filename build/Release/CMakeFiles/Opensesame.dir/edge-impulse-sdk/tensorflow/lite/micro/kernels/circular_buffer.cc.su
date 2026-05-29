@@ -1,0 +1,4 @@
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/circular_buffer.cc:52:7:void* tflite::CircularBufferInit(TfLiteContext*, const char*, size_t)	32	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/circular_buffer.cc:72:6:void tflite::EvalInt8(const int8_t*, int, int, int8_t*)	16	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/circular_buffer.cc:77:14:TfLiteStatus tflite::CircularBufferEval(TfLiteContext*, TfLiteNode*)	16	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/circular_buffer.cc:111:21:TfLiteRegistration* tflite::Register_CIRCULAR_BUFFER()	16	static

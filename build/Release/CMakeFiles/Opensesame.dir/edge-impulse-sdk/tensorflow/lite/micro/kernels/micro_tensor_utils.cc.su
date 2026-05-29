@@ -1,0 +1,3 @@
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/micro_tensor_utils.cc:33:6:void tflite::PortableApplySigmoidToVector(const float*, int, float*)	32	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/micro_tensor_utils.cc:40:6:void tflite::PortableApplyTanhToVector(const float*, int, float*)	24	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/micro_tensor_utils.cc:46:6:void tflite::PortableApplyActivationToVector(const float*, int, TfLiteFusedActivation, float*)	4	static

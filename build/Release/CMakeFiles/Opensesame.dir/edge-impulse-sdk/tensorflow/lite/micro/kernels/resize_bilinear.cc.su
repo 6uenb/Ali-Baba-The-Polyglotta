@@ -1,0 +1,8 @@
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/resize_bilinear.cc:33:14:TfLiteStatus tflite::{anonymous}::Prepare(TfLiteContext*, TfLiteNode*)	56	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/kernels/internal/runtime_shape.h:59:11:int32_t tflite::RuntimeShape::Dims(int) const	8	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/kernels/internal/runtime_shape.h:99:3:tflite::RuntimeShape::RuntimeShape(int, const tflite::RuntimeShape&, int)	24	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/kernels/internal/runtime_shape.h:123:12:int tflite::Offset(const RuntimeShape&, int, int, int, int)	16	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/kernels/internal/types.h:263:12:int tflite::MatchingDim(const RuntimeShape&, int, const RuntimeShape&, int)	16	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/resize_bilinear.cc:112:20:TfLiteRegistration tflite::Register_RESIZE_BILINEAR()	16	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/kernels/internal/reference/resize_bilinear.h:136:13:void tflite::reference_ops::ResizeBilinearInteger(const tflite::ResizeBilinearParams&, const tflite::RuntimeShape&, const T*, const tflite::RuntimeShape&, const int32_t*, const tflite::RuntimeShape&, T*) [with T = signed char]	224	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/resize_bilinear.cc:69:14:TfLiteStatus tflite::{anonymous}::Eval(TfLiteContext*, TfLiteNode*)	352	static

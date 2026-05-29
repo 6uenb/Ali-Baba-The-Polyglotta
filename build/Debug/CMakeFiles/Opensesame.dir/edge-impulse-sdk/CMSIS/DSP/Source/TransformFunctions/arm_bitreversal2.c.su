@@ -1,0 +1,3 @@
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c:43:6:arm_bitreversal_64	88	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c:77:6:arm_bitreversal_32	40	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c:112:6:arm_bitreversal_16	32	static

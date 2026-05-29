@@ -1,0 +1,4 @@
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/dequantize.cc:31:7:void* tflite::DequantizeInit(TfLiteContext*, const char*, size_t)	8	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/kernels/internal/types.h:312:12:int tflite::MatchingFlatSize(const RuntimeShape&, const RuntimeShape&)	16	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/dequantize.cc:37:14:TfLiteStatus tflite::DequantizeEval(TfLiteContext*, TfLiteNode*)	80	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/dequantize.cc:83:20:TfLiteRegistration tflite::Register_DEQUANTIZE()	16	static

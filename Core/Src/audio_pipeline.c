@@ -148,34 +148,26 @@ void audio_ring_buffer_clear(void) {
     inference_ring_count = 0;
 }
 
+// Forward declaration of C++ wrapper trigger
+void ei_wrapper_run_inference(void);
+
 // ---- Core Audio Pipeline Interface ----
 void audio_pipeline_init(void) {
     HAL_I2S_Receive_DMA(&hi2s2, pdm_buffer, PDM_BUFFER_SIZE);
 }
 
-void audio_pdm_half_callback(void) {
-    pdm_half_ready = 0;
-    pdm_data_ready = 1;
-}
+static uint8_t prev_vad_active = 0;
+static uint32_t vad_active_block_count = 0;
 
-void audio_pdm_full_callback(void) {
-    pdm_half_ready = 1;
-    HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_15);  // LED xanh dương (LD6) nhấp nháy báo ngắt DMA
-    pdm_data_ready = 1;
-}
-
-void audio_pipeline_process(void) {
-    if (!pdm_data_ready) return;
-    pdm_data_ready = 0;
-
+static void audio_pipeline_process_block(uint8_t half) {
     /*
-     * pdm_half_ready == 0: DMA vừa đầy nửa đầu (offset 0 -> 1023)
-     *                      -> giải mã thành pcm_buffer[0..127]
-     * pdm_half_ready == 1: DMA vừa đầy nửa sau (offset 1024 -> 2047)
-     *                      -> giải mã thành pcm_buffer[128..255]
+     * half == 0: DMA completed first half (offset 0 -> 1023)
+     *            -> decode to pcm_buffer[0..127]
+     * half == 1: DMA completed second half (offset 1024 -> 2047)
+     *            -> decode to pcm_buffer[128..255]
      */
-    uint16_t *pdm_src = pdm_half_ready ? &pdm_buffer[1024] : &pdm_buffer[0];
-    int16_t *pcm_dest = pdm_half_ready ? &pcm_buffer[128] : &pcm_buffer[0];
+    uint16_t *pdm_src = half ? &pdm_buffer[1024] : &pdm_buffer[0];
+    int16_t *pcm_dest = half ? &pcm_buffer[128] : &pcm_buffer[0];
 
     // Phase 1: Decimation from PDM to PCM
     MX_PDM2PCM_ProcessHalf(pdm_src, (uint16_t*)pcm_dest);
@@ -187,17 +179,38 @@ void audio_pipeline_process(void) {
     uint8_t active = audio_vad_process(pcm_dest, 128);
 
     // Update Orange LED (PD13 / LD3) based on VAD activity
-    HAL_GPIO_WritePin(GPIOD, GPIO_PIN_13, active ? GPIO_PIN_SET : GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOD, LD3_Pin, active ? GPIO_PIN_SET : GPIO_PIN_RESET);
 
     // Phase 4: Push filtered samples into the inference ring buffer
     audio_ring_buffer_push(pcm_dest, 128);
 
-    // Khi xử lý xong nửa sau (pdm_half_ready == 1), cả pcm_buffer[256] đã đầy 
-    // Ta truyền 256 mẫu PCM (512 bytes) này qua USB CDC
-    if (pdm_half_ready == 1) {
-        uint32_t t = HAL_GetTick();
-        while (CDC_Transmit_FS((uint8_t*)pcm_buffer, PCM_BUFFER_SIZE * sizeof(int16_t)) == USBD_BUSY) {
-            if (HAL_GetTick() - t > 10) break;
+    // Phase 5: Trigger Edge Impulse inference when speech is active/finishing
+    if (active) {
+        vad_active_block_count++;
+        // Trigger inference every ~250ms of continuous active speech (31 blocks * 8ms = ~248ms)
+        if (vad_active_block_count >= 31) {
+            vad_active_block_count = 0;
+            ei_wrapper_run_inference();
         }
+    } else {
+        // Transition from Active -> Inactive (finished speaking): run final inference
+        if (prev_vad_active == 1) {
+            ei_wrapper_run_inference();
+        }
+        vad_active_block_count = 0;
     }
+    prev_vad_active = active;
+}
+
+void audio_pdm_half_callback(void) {
+    audio_pipeline_process_block(0);
+}
+
+void audio_pdm_full_callback(void) {
+    HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_15);  // LED xanh dương (LD6) nhấp nháy báo ngắt DMA
+    audio_pipeline_process_block(1);
+}
+
+void audio_pipeline_process(void) {
+    // Xử lý âm thanh được thực hiện hoàn toàn trong ngắt DMA để tránh mất gói âm thanh trong lúc nhận dạng mô hình.
 }

@@ -1,0 +1,4 @@
+/home/quang/stm32prj/407/Opensesame/Core/Src/main.c:120:6:SystemClock_Config	88	static,ignoring_inline_asm
+/home/quang/stm32prj/407/Opensesame/Core/Src/main.c:70:5:main	8	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/main.c:173:6:HAL_TIM_PeriodElapsedCallback	0	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/main.c:191:6:Error_Handler	0	static,ignoring_inline_asm

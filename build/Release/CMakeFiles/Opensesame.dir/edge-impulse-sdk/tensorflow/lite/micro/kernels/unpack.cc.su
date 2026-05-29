@@ -1,0 +1,2 @@
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/unpack.cc:77:14:TfLiteStatus tflite::ops::micro::unpack::{anonymous}::Eval(TfLiteContext*, TfLiteNode*)	56	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/unpack.cc:106:20:TfLiteRegistration tflite::ops::micro::Register_UNPACK()	16	static

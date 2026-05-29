@@ -1,0 +1,2 @@
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/CMSIS/NN/Source/FullyConnectedFunctions/arm_fully_connected_s8.c:52:21:arm_fully_connected_s8	96	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/CMSIS/NN/Source/FullyConnectedFunctions/arm_fully_connected_s8.c:93:9:arm_fully_connected_s8_get_buffer_size	16	static

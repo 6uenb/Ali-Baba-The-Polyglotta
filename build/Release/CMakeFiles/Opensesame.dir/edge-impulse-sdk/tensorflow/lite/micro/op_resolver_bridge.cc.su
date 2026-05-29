@@ -1,0 +1,1 @@
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/op_resolver_bridge.cc:26:14:TfLiteStatus tflite::GetRegistrationFromOpCode(const OperatorCode*, const OpResolver&, const TfLiteRegistration**)	16	static

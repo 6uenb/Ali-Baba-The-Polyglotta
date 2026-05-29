@@ -1,0 +1,10 @@
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/fake_micro_context.cc:45:15:virtual TfLiteTensor* tflite::FakeMicroContext::AllocateTempTfLiteTensor(int)	0	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/fake_micro_context.cc:50:6:virtual void tflite::FakeMicroContext::DeallocateTempTfLiteTensor(TfLiteTensor*)	0	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/fake_micro_context.cc:72:7:virtual void* tflite::FakeMicroContext::AllocatePersistentBuffer(size_t)	0	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/fake_micro_context.cc:58:19:virtual TfLiteEvalTensor* tflite::FakeMicroContext::GetEvalTensor(int)	16	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/fake_micro_context.cc:81:14:virtual TfLiteStatus tflite::FakeMicroContext::RequestScratchBufferInArena(size_t, int*)	16	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/fake_micro_context.cc:102:7:virtual void* tflite::FakeMicroContext::GetScratchBuffer(int)	8	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/fake_micro_context.h:24:7:tflite::FakeMicroContext::~FakeMicroContext()	8	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/fake_micro_context.h:24:7:virtual tflite::FakeMicroContext::~FakeMicroContext()	8	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/fake_micro_context.cc:36:1:tflite::FakeMicroContext::FakeMicroContext(TfLiteTensor*, tflite::SingleArenaBufferAllocator*, tflite::MicroGraph*)	24	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/fake_micro_context.cc:54:6:bool tflite::FakeMicroContext::IsAllTempTfLiteTensorDeallocated()	0	static

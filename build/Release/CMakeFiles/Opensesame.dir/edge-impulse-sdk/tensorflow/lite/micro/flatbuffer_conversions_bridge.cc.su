@@ -1,0 +1,2 @@
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/flatbuffer_conversions_bridge.cc:24:14:TfLiteStatus tflite::ConvertTensorType(TensorType, TfLiteType*)	16	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/flatbuffer_conversions_bridge.cc:28:14:TfLiteStatus tflite::CallBuiltinParseFunction(TfLiteBridgeBuiltinParseFunction, const Operator*, BuiltinDataAllocator*, void**)	24	static

@@ -1,0 +1,15 @@
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/reduce.cc:31:7:void* tflite::InitReduce(TfLiteContext*, const char*, size_t)	0	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/reduce.cc:35:14:TfLiteStatus tflite::PrepareMaxOrMinOrAny(TfLiteContext*, TfLiteNode*)	0	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/reduce.cc:40:14:TfLiteStatus tflite::PrepareMeanOrSum(TfLiteContext*, TfLiteNode*)	0	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/reduce.cc:45:14:TfLiteStatus tflite::EvalAny(TfLiteContext*, TfLiteNode*)	0	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/reduce.cc:50:14:TfLiteStatus tflite::EvalAll(TfLiteContext*, TfLiteNode*)	0	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/reduce.cc:60:14:TfLiteStatus tflite::EvalMax(TfLiteContext*, TfLiteNode*)	0	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/reduce.cc:65:14:TfLiteStatus tflite::EvalMin(TfLiteContext*, TfLiteNode*)	0	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/reduce.cc:55:14:TfLiteStatus tflite::EvalMean(TfLiteContext*, TfLiteNode*)	0	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/reduce.cc:70:14:TfLiteStatus tflite::EvalSum(TfLiteContext*, TfLiteNode*)	0	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/reduce.cc:75:20:TfLiteRegistration tflite::Register_MEAN()	16	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/reduce.cc:79:20:TfLiteRegistration tflite::Register_REDUCE_MAX()	16	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/reduce.cc:83:20:TfLiteRegistration tflite::Register_REDUCE_MIN()	16	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/reduce.cc:87:20:TfLiteRegistration tflite::Register_REDUCE_ANY()	16	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/reduce.cc:91:20:TfLiteRegistration tflite::Register_REDUCE_ALL()	16	static
+/home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/tensorflow/lite/micro/kernels/reduce.cc:95:20:TfLiteRegistration tflite::Register_SUM()	16	static
