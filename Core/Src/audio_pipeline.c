@@ -148,46 +148,6 @@ void audio_ring_buffer_clear(void) {
     inference_ring_count = 0;
 }
 
-// ---- Debug Dump Function ----
-static void audio_ring_buffer_debug_dump(void) {
-    // 1. Transmit DUMP_START header
-    char header[] = "\nDUMP_START\n";
-    uint32_t t = HAL_GetTick();
-    while (CDC_Transmit_FS((uint8_t*)header, strlen(header)) == USBD_BUSY) {
-        if (HAL_GetTick() - t > 50) break;
-    }
-    HAL_Delay(20); // wait for transmission to complete
-
-    // 2. Transmit the 40,000 samples in chunks of 256 samples (512 bytes)
-    static int16_t dump_chunk[256];
-    uint32_t total_samples = audio_ring_buffer_get_count();
-    if (total_samples > 40000) {
-        total_samples = 40000;
-    }
-
-    for (uint32_t start = 0; start < total_samples; start += 256) {
-        uint32_t chunk_len = (total_samples - start >= 256) ? 256 : (total_samples - start);
-        for (uint32_t i = 0; i < chunk_len; i++) {
-            dump_chunk[i] = audio_ring_buffer_get_sample(start + i);
-        }
-
-        t = HAL_GetTick();
-        while (CDC_Transmit_FS((uint8_t*)dump_chunk, chunk_len * sizeof(int16_t)) == USBD_BUSY) {
-            if (HAL_GetTick() - t > 50) break;
-        }
-        HAL_Delay(3); // Small delay to let USB endpoint clear
-    }
-
-    HAL_Delay(10);
-    // 3. Transmit DUMP_END footer
-    char footer[] = "\nDUMP_END\n";
-    t = HAL_GetTick();
-    while (CDC_Transmit_FS((uint8_t*)footer, strlen(footer)) == USBD_BUSY) {
-        if (HAL_GetTick() - t > 50) break;
-    }
-    HAL_Delay(20);
-}
-
 // ---- Core Audio Pipeline Interface ----
 void audio_pipeline_init(void) {
     HAL_I2S_Receive_DMA(&hi2s2, pdm_buffer, PDM_BUFFER_SIZE);
@@ -205,25 +165,6 @@ void audio_pdm_full_callback(void) {
 }
 
 void audio_pipeline_process(void) {
-    // Check if PA0 button is pressed (B1_Pin / GPIO_PIN_0)
-    if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_SET) {
-        HAL_Delay(50); // Debounce
-        if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_SET) {
-            // Turn on Red LED (PD14 / LD5) to indicate dumping
-            HAL_GPIO_WritePin(GPIOD, GPIO_PIN_14, GPIO_PIN_SET);
-
-            audio_ring_buffer_debug_dump();
-
-            // Turn off Red LED
-            HAL_GPIO_WritePin(GPIOD, GPIO_PIN_14, GPIO_PIN_RESET);
-
-            // Wait until button is released
-            while (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_SET) {
-                HAL_Delay(10);
-            }
-        }
-    }
-
     if (!pdm_data_ready) return;
     pdm_data_ready = 0;
 
