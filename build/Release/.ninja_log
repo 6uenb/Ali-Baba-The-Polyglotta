@@ -680,3 +680,9 @@
 17479	18147	1780058149437324389	cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.c.obj	6780f58f20d59ace
 12289	18453	1780058149742324770	CMakeFiles/Opensesame.dir/edge-impulse-sdk/tensorflow/lite/micro/test_helpers.cc.obj	572df2aa00a38341
 18453	18527	1780058149813934123	Opensesame.elf	4f4aaa92f52b9e0d
+17	3015	1780061608125502615	CMakeFiles/Opensesame.dir/Core/Src/ei_wrapper.cpp.obj	2557695dbc2ea6e7
+3015	3093	1780061608201808841	Opensesame.elf	4f4aaa92f52b9e0d
+20	3131	1780061907927043368	CMakeFiles/Opensesame.dir/Core/Src/ei_wrapper.cpp.obj	2557695dbc2ea6e7
+3131	3216	1780061908008456412	Opensesame.elf	4f4aaa92f52b9e0d
+19	3237	1780062100658111099	CMakeFiles/Opensesame.dir/Core/Src/ei_wrapper.cpp.obj	2557695dbc2ea6e7
+3237	3320	1780062100736687161	Opensesame.elf	4f4aaa92f52b9e0d

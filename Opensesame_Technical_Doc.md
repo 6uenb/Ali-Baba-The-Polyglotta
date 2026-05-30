@@ -310,30 +310,107 @@ Bật augmentation để từ 50 mẫu clean → 150–200 mẫu hiệu quả:
 
 ## State Machine
 
+*   **Trạng thái LOCKED (Cửa đóng):**
+    *   LED Đỏ (PD14) = OFF, LED Xanh lá (PD12) = OFF (ở trạng thái chờ).
+    *   Liên tục lắng nghe và chạy inference khi VAD phát hiện có tiếng nói.
+*   **Trạng thái UNLOCKED (Cửa mở):**
+    *   LED Xanh lá (PD12) = ON (Cửa mở), LED Đỏ (PD14) = OFF.
+    *   **Cơ chế khóa:** Không tự động khóa lại (no auto-timeout), chỉ khóa lại khi nhấn nút bấm **User Button (PA0)** trên board hoặc nhận lệnh khóa.
+    *   **Chốt chặn an toàn (Inference Guard):** Khi ở trạng thái UNLOCKED, mọi yêu cầu chạy inference mới từ ngắt DMA đều bị bỏ qua ngay lập tức để tránh tranh chấp trạng thái (Race Condition).
+*   **Trạng thái PENALTY (Phạt khóa do nhập sai):**
+    *   LED Đỏ (PD14) = ON (Báo hiệu khóa hệ thống trong 3 giây), LED Xanh lá (PD12) = OFF.
+    *   Tự động giải trừ phạt và quay về `LOCKED` sau 3 giây.
+    *   Mọi inference đều bị bỏ qua trong thời gian phạt.
+
+---
+
+## Giao thức Truyền dữ liệu Xác thực (Authenticated CDC Protocol)
+
+Để đáp ứng yêu cầu truyền lệnh được xác thực chống giả mạo (Task 1 & 2), MCU thực hiện ký mã hóa tất cả các gói tin trạng thái bằng bộ tính toán **Hardware CRC32** tích hợp trên STM32F407 kết hợp với mã khóa bí mật (Pre-shared Key).
+
+### 1. Cấu hình bảo mật (Shared Key)
+*   **Key bí mật:** `QUNG` (Mã Hex ASCII: **`0x51554E47`**).
+*   **Thuật toán CRC:** CRC32 chuẩn Ethernet (Polynomial: `0x04C11DB7`, Giá trị khởi tạo: `0xFFFFFFFF`, không đảo ngược dữ liệu vào/ra).
+
+### 2. Định dạng các gói tin gửi về PC
+MCU gửi dữ liệu dạng dòng text kết thúc bằng dấu xuống dòng `\n`, các trường phân tách bằng dấu hai chấm `:`:
+
+*   **Báo hiệu khởi động (Boot):**
+    `SYSTEM_BOOT:<counter>:<signature>\n`
+    *   *Ví dụ:* `SYSTEM_BOOT:0:0x51C2A34F\n` (Counter khởi đầu luôn bằng 0).
+*   **Mở khóa thành công (Unlock):**
+    `DOOR_UNLOCKED:<counter>:<signature>:<confidence>\n`
+    *   *Ví dụ:* `DOOR_UNLOCKED:1:0x6010FE6C:0.95\n`
+*   **Đóng khóa cửa (Lock):**
+    `DOOR_LOCKED:<counter>:<signature>\n`
+    *   *Ví dụ:* `DOOR_LOCKED:2:0x1F2A3B4C\n`
+*   **Từ chối truy cập & Chẩn đoán (Rejection & Diagnostics - Task 3 & 4):**
+    `DOOR_REJECTED:<counter>:<signature>:<reason>:<confidence>:<zcr>:<ste>\n`
+    *   *Ví dụ:* `DOOR_REJECTED:3:0x5BC71F80:mispronunciation:0.56:18794:1162\n`
+
+#### Giải nghĩa các trường dữ liệu:
+1.  **`<counter>`**: Bộ đếm tuần tự tăng dần (uint32_t) để chống tấn công phát lại (Replay Attack). PC chỉ chấp nhận gói tin có `counter > last_counter` (trừ khi reset bằng `SYSTEM_BOOT`).
+2.  **`<signature>`**: Chữ ký 32-bit (dạng hex `0xXXXXXXXX`) tính bằng: `HAL_CRC_Calculate(&hcrc, [Command_ID, Counter, SHARED_KEY], 3)`.
+    *   *Command ID tương ứng:* `SYSTEM_BOOT = 0`, `DOOR_UNLOCKED = 1`, `DOOR_LOCKED = 2`, `DOOR_REJECTED = 3`.
+3.  **`<reason>`**: Lý do chẩn đoán từ chối:
+    *   `mispronunciation`: Đọc gần đúng (Keyword Score từ 0.50 đến 0.84).
+    *   `incorrect_passphrase`: Sai từ khóa (Keyword Score < 0.50, có giọng nói, lớp `unknown` chiếm ưu thế).
+    *   `noise`: Nhiễu môi trường hoặc im lặng (lớp `noise` chiếm ưu thế hoặc năng lượng STE cực thấp).
+4.  **`<zcr>`**: Zero Crossing Rate (Tỷ lệ đổi dấu tín hiệu) tính trên 40,000 mẫu âm thanh PCM 2.5s.
+5.  **`<ste>`**: Short-Time Energy (Năng lượng trung bình biên độ tuyệt đối) tính trên 40,000 mẫu PCM.
+
+---
+
+## Giải thuật Xác thực và FFT trên PC (Dành cho Web App / Backend)
+
+Khi xây dựng Web App ở luồng phát triển khác, Backend cần triển khai các giải thuật sau để xác thực và phân tích phổ tần:
+
+### 1. Thuật toán tái tạo CRC32 của STM32F4 (Python)
+Hàm tính toán CRC32 tương thích 100% với Hardware CRC của board STM32F407:
+```python
+def stm32_crc32(data_words):
+    """Tính CRC32 khớp 100% với khối phần cứng của STM32F407."""
+    crc = 0xFFFFFFFF
+    for word in data_words:
+        crc ^= word
+        for _ in range(32):
+            if crc & 0x80000000:
+                crc = ((crc << 1) ^ 0x04C11DB7) & 0xFFFFFFFF
+            else:
+                crc = (crc << 1) & 0xFFFFFFFF
+    return crc
+
+# Ví dụ Verify Signature cho DOOR_UNLOCKED (CMD_ID = 1), Counter = 9
+# Expected Signature = stm32_crc32([1, 9, 0x51554E47])
 ```
-LOCKED:
-  LED PD14 (đỏ) = ON
-  LED PD12 (xanh) = OFF
-  Lắng nghe keyword liên tục
 
-OPENED:
-  LED PD14 (đỏ) = OFF
-  LED PD12 (xanh) = ON
-  Timeout 5s → tự về LOCKED
-  Nút PA0 pressed → về LOCKED ngay
+### 2. Thuật toán phân tích phổ tần (FFT / Spectrogram) từ file WAV
+Bộ phân tích ở Backend (`analyzer.py`) xử lý file WAV thô bằng cách chuẩn hóa dữ liệu 16-bit PCM thành float `[-1.0, 1.0]`, sau đó tính toán phổ FFT, Spectrogram và Energy Envelope:
 
-Chuyển trạng thái:
-  LOCKED + keyword ≥85% → OPENED
-  OPENED + timeout    → LOCKED
-  OPENED + PA0        → LOCKED
-```
+*   **Phổ FFT tuyến tính (FFT Spectrum)**: Tính biên độ FFT trên dải tần từ $0 - 5\text{ kHz}$ và chuyển sang thang đo logarit decibel (dB) với dải động 80 dB.
+*   **Ảnh phổ Spectrogram Logarit (Log-F Spectrogram)**:
+    *   Tính toán phổ spectrogram tuyến tính (512 mẫu FFT, 256 mẫu hop).
+    *   Nội suy tuyến tính (Linear Interpolation) 40 điểm tần số logarit từ $f_{\text{min}} = 80\text{ Hz}$ đến $f_{\text{max}} = 5000\text{ Hz}$ để giãn nở tần số thấp của giọng nói và nén tần số sibilant cao.
+    *   Chuyển sang dB và chuẩn hóa về dải động 55 dB để vẽ trực quan.
+*   **Đường bao năng lượng RMS thô (Raw Energy Envelope)**:
+    *   Tính RMS của từng khung tín hiệu PCM 16-bit mà không chuẩn hóa phần trăm để giữ nguyên giá trị biên độ thực tế phục vụ hiệu chuẩn VAD.
 
-### USB CDC Output format
-
-```
-"KEYWORD_DETECTED:87\n"   // confidence %
-"STATE:OPENED\n"
-"STATE:LOCKED\n"
+```python
+# Ví dụ tính toán Log-spaced Spectrogram trong Backend
+def compute_log_f_spectrogram(linear_spec, fs=16000, n_fft=512, f_min=80.0, f_max=5000.0, rows=40):
+    log_freqs = f_min * (f_max / f_min) ** (np.arange(rows) / (rows - 1))
+    bin_indices = log_freqs * n_fft / fs
+    log_spec = []
+    for frame in linear_spec:
+        row_vals = []
+        for idx in bin_indices:
+            idx_low = int(np.floor(idx))
+            idx_high = min(int(np.ceil(idx)), len(frame) - 1)
+            alpha = idx - idx_low
+            val = (1.0 - alpha) * frame[idx_low] + alpha * frame[idx_high]
+            row_vals.append(val)
+        log_spec.append(row_vals)
+    return np.array(log_spec)
 ```
 
 ---
@@ -498,4 +575,83 @@ Hệ thống sử dụng 4 đèn LED và 1 nút bấm để vận hành thiết 
 *   **Giao thức đóng khung dữ liệu nhị phân (Binary Framing Protocol):** Khi nhận diện đạt độ tự tin >= 50%, vi điều khiển sẽ gửi Header `START_AUDIO_DUMP:<scores>:<samples_count>\n`, tiếp theo là 80,000 bytes dữ liệu PCM 16-bit thô chia thành các gói nhỏ 512 bytes gửi không chặn (non-blocking) qua USB, kết thúc bằng `\nEND_AUDIO_DUMP\n`.
 *   **Nhận dạng USB tự động phía PC:** Cập nhật script `monitor_inference.py` sử dụng thư viện `pyserial` để quét cổng phần cứng. Script tự động quét và kết nối chính xác vào cổng **STM32 Virtual ComPort** (`/dev/ttyACM1` có VID: 1155, PID: 22336), thay vì bị nhầm lẫn kết nối vào cổng mạch nạp ST-Link (`/dev/ttyACM0`).
 *   **Trích xuất WAV tự động:** Khi nhận được tín hiệu dump nhị phân, script Python tự động lưu thành file âm thanh dạng `.wav` chuẩn mono 16kHz 16-bit vào thư mục `inferences/confident/` (nếu >=85%) hoặc `inferences/uncertain/` (nếu từ 50% - 84%) để phục vụ phân tích chất lượng âm thanh ngoại tuyến. Dưới 50% điểm số sẽ không dump để tiết kiệm băng thông USB.
+
+---
+
+## Kế hoạch Thiết kế Web App Dashboard (Smart Lock Monitoring & Controls)
+
+Dưới đây là đặc tả kiến trúc và thiết kế giao diện Web App hoàn chỉnh giúp theo dõi và điều khiển toàn bộ 4 task của dự án:
+
+### 1. Công nghệ sử dụng (Tech Stack)
+*   **Core Logic:** HTML5 (cấu trúc ngữ nghĩa) và Javascript (Vanilla JS cho giao tiếp WebSocket và vẽ đồ thị phổ tần).
+*   **Styling (CSS):** CSS3 Vanilla với ngôn ngữ thiết kế **Premium Glassmorphism** (giao diện kính mờ), phối hợp biến CSS để tạo hệ màu HSL mượt mà.
+*   **Backend Server:** FastAPI (Python) tích hợp thư viện `pyserial` để trực tiếp đọc/xác thực cổng USB CDC từ STM32, đồng thời chạy WebSocket server để đẩy dữ liệu thời gian thực lên giao diện.
+
+### 2. Thiết kế Giao diện (Premium Glassmorphic Dark UI)
+*   **Màu chủ đạo (Color Palette):**
+    *   *Nền tối chủ đạo:* Deep Charcoal/Midnight Blue (`hsl(222, 47%, 11%)` đến `hsl(223, 47%, 7%)`).
+    *   *Kính mờ:* Trắng mờ (`rgba(255, 255, 255, 0.05)`) kết hợp viền mờ (`border: 1px solid rgba(255, 255, 255, 0.1)`) và đổ bóng đổ bóng nhẹ.
+    *   *Accent Success (Cửa mở/Valid):* Emerald Green (`hsl(142, 70%, 45%)`).
+    *   *Accent Danger (Reject/Spam):* Crimson Red (`hsl(346, 84%, 49%)`).
+    *   *Accent Warning (Đọc gần đúng):* Amber Gold (`hsl(38, 92%, 50%)`).
+    *   *Accent Info (Speech/VAD):* Cyan Blue (`hsl(199, 89%, 48%)`).
+*   **Typography:** Sử dụng Google Font **`Outfit`** hoặc **`Inter`** tạo cảm giác hiện đại, thanh thoát, thay thế cho font mặc định của trình duyệt.
+
+### 3. Cấu trúc Giao diện (Layout & Components)
+Giao diện hiển thị theo dạng Responsive Grid chia làm các khối Panel chuyên biệt:
+
+#### Component A: Header & Connection Status
+*   Tiêu đề chính: **"Ali Baba & The Polyglotta Dashboard"**
+*   Badge trạng thái kết nối cổng Serial/WebSocket:
+    *   `Connected`: Đèn LED xanh dương nhấp nháy mượt mà (chỉ báo nhịp thở - pulsing micro-animation).
+    *   `Disconnected`: Đèn LED đỏ kèm text báo mất kết nối.
+
+#### Component B: Virtual Door Actuator (Task 2)
+*   Nằm trung tâm giao diện, chứa một **Ổ khóa ảo 3D** thiết kế bằng CSS nguyên bản.
+*   **CSS Keyframe Animations:**
+    *   *Khi mở khóa (Unlock):* Còng khóa (Shackle) nhấc lên, xoay nghiêng, chuyển sang màu xanh Emerald, tỏa ánh sáng neon dịu nhẹ (`box-shadow: 0 0 20px hsl(142, 70%, 45%)`).
+    *   *Khi bị khóa lại (Locked):* Còng sập xuống, chuyển màu xám bạc Metallic.
+    *   *Khi bị phạt/từ chối (Rejected):* Ổ khóa rung lắc mạnh (Shake animation) và chuyển sang màu đỏ Crimson.
+*   Có nút bấm **"Lock Door Manually"** trên Web để gửi lệnh đóng khóa ngược lại MCU qua cổng Serial (Task 1).
+
+#### Component C: Diagnostic Control & Confidence Level (Task 4)
+*   Thanh tiến trình (Progress Bar) động chạy từ 0-100% hiển thị độ tin cậy (`confidence`) của kết quả nhận diện.
+*   Bảng thông báo lý do chẩn đoán:
+    *   `MISPRONUNCIATION`: Hiển thị màu vàng Amber, báo cho người dùng biết họ đã phát âm gần đúng từ khóa nhưng cần rõ chữ hơn.
+    *   `INCORRECT_PASSPHRASE`: Hiển thị màu đỏ Crimson, báo họ nói sai từ khóa hoàn toàn.
+    *   `NOISE / SILENCE`: Báo nhiễu lớn hoặc không nhận diện được giọng nói.
+
+#### Component D: Phân tích Phổ tần số & Waveform (Task 3)
+Hệ thống sử dụng ba thẻ **HTML5 `<canvas>`** để trực quan hóa tín hiệu nâng cao:
+1.  **Dải sóng âm (Time Domain Waveform)**: 
+    *   Trục hoành hiển thị thang thời gian tuyến tính thực tế từ **`0.0s` đến `2.5s`** (với vạch chia lưới mỗi `0.5s`).
+    *   Trục tung hiển thị biên độ sóng âm được chuẩn hóa trong khoảng **`[-1.0, 1.0]`**.
+2.  **Giản đồ phổ tần (FFT Frequency Spectrum)**:
+    *   Trục hoành (Tần số) hiển thị dạng **tuyến tính (linear)** từ **`0 Hz` đến `5 kHz`** giúp quan sát khoảng cách các họa âm (harmonics) đều nhau.
+    *   Trục tung (Biên độ) hiển thị thang **decibel logarit (dB)** từ **`-80 dB` đến `0 dB`**.
+3.  **Ảnh phổ Spectrogram 2D & Cao độ (2D Spectrogram & Overlays)**:
+    *   Trục tung (Tần số) sử dụng **thang đo logarit (Logarithmic Frequency Scale)** từ **`80 Hz` đến `5 kHz`** để hiển thị rõ nét chi tiết các formant nguyên âm ở tần số thấp, với các vạch chia lưới logarit tại **`250 Hz`**, **`500 Hz`**, **`1 kHz`**, **`2 kHz`**, và **`4 kHz`**.
+    *   **Pitch Overlay ($F_0$)**: Vẽ đường cao độ màu xanh lá cây chồng lên spectrogram, sử dụng cùng thang đo logarit để trùng khớp hoàn toàn với vị trí formant giọng nói.
+    *   **Energy Envelope Overlay**: Đường nét đứt màu xanh dương hiển thị năng lượng RMS thô của giọng nói trên thang đo cố định từ **`0` đến `5000`** ở lề phải, giúp người dùng xác minh trực quan khi nào năng lượng vượt ngưỡng VAD **`1000`** của vi điều khiển.
+
+#### Component E: Event Log History (Nhật ký Sự kiện)
+*   Danh sách cuộn hiển thị lịch sử các lần đóng/mở/từ chối cửa kèm dấu mốc thời gian (Timestamp) và trạng thái Validate chữ ký bảo mật.
+
+#### Component F: So khớp mẫu phát âm (Template Matching / DTW)
+*   Hiển thị điểm số tương đồng phát âm (%) so với mẫu từ khóa của các ngôn ngữ (tiếng Việt "Vừng ơi mở ra", tiếng Anh "Open Sesame", tiếng Đức "Sesam öffne dich").
+*   Hiển thị phân tích mức độ khớp của từng âm tiết theo thang điểm màu (Xanh lá >= 80%, Vàng 65%-79%, Đỏ < 65%) để chẩn đoán phát âm sai.
+
+### 4. Giao thức trao đổi dữ liệu (WebSockets JSON)
+Backend FastAPI sẽ lắng nghe Serial, kiểm định CRC32. Sau khi xác thực đúng chữ ký, nó sẽ đóng gói JSON đẩy lên Client qua WebSocket:
+
+*   **JSON Unlock:**
+    `{"event": "unlock", "confidence": 0.95, "counter": 12, "signature": "0x..."}`
+*   **JSON Lock:**
+    `{"event": "lock", "counter": 13, "signature": "0x..."}`
+*   **JSON Reject:**
+    `{"event": "reject", "reason": "mispronunciation", "confidence": 0.62, "zcr": 18234, "ste": 1240, "counter": 14, "signature": "0x..."}`
+*   **JSON Audio Spectrum (Task 3):**
+    `{"event": "spectrum", "data": [0.12, 0.25, 0.45, ..., 0.02]}` (Mảng 100 điểm phổ tần để vẽ đồ thị).
+*   **JSON Security Alert:**
+    `{"event": "security_alert", "type": "replay_attack" / "invalid_signature", "message": "..."}`
 

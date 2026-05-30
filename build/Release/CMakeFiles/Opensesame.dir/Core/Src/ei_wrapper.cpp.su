@@ -15,8 +15,9 @@
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/dsp/dsp_engines/ei_cmsis_numpy.hpp:119:19:int ei::hw_mat_scale_inplace(float*, uint16_t, uint16_t, float)	24	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/classifier/ei_aligned_malloc.h:67:32:void* {anonymous}::ei_aligned_calloc(size_t, size_t)	8	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/dsp/speechpy/processing.hpp:201:18:float ei::speechpy::processing::ceil_unless_very_close_to_floor(float)	16	static
-/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:29:13:void format_double_to_str(char*, float)	0	static
-/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:86:12:int ei_get_audio_data(size_t, size_t, float*)	16	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:58:13:void format_double_to_str(char*, float)	0	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:32:17:uint32_t compute_signature(uint32_t, uint32_t)	24	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:115:12:int ei_get_audio_data(size_t, size_t, float*)	16	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/classifier/ei_aligned_malloc.h:105:30:void {anonymous}::ei_aligned_free(void*)	8	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/classifier/postprocessing/ei_postprocessing_common.h:2667:49:EI_IMPULSE_ERROR process_paddleocr_i8(ei_impulse_handle_t*, uint32_t, uint32_t, ei_impulse_result_t*, void*, void*)	0	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/dsp/speechpy/processing.hpp:350:20:int32_t ei::speechpy::processing::calculate_no_of_stack_frames(size_t, uint32_t, float, float, bool, uint16_t)	32	static
@@ -77,21 +78,21 @@
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/classifier/ei_run_classifier.h:436:29:EI_IMPULSE_ERROR {anonymous}::init_impulse(ei_impulse_handle_t*)	8	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/classifier/ei_run_classifier.h:863:17:void {anonymous}::run_classifier_init()	8	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/classifier/ei_run_classifier.h:911:17:void {anonymous}::run_classifier_deinit()	0	static
-/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:44:6:)	24	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:73:6:)	24	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/dsp/numpy.hpp:1360:16:static int ei::numpy::rfft(const float*, size_t, ei::fft_complex_t*, size_t, size_t)	72	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/dsp/spectral/processing.hpp:388:9:int ei::spectral::processing::periodogram(ei::matrix_t*, ei::matrix_t*, ei::matrix_t*, float, uint16_t)	120	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/dsp/numpy.hpp:524:16:static int ei::numpy::dct_transform(float*, size_t)	80	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/dsp/numpy.hpp:753:16:static int ei::numpy::scale(ei::matrix_t*, float)	16	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/dsp/numpy.hpp:1706:16:static int ei::numpy::normalize(ei::matrix_t*)	80	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/classifier/inferencing_engines/tflite_helper.h:247:18:EI_IMPULSE_ERROR fill_output_matrix_from_tensor(TfLiteTensor*, ei::matrix_t*)	16	static
-/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:94:13:void dump_audio_pcm(float, float, float, float, float)	152	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:123:13:void dump_audio_pcm(float, float, float, float, float)	152	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/dsp/ei_flatten.h:43:9:virtual int flatten_class::print()	24	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/classifier/inferencing_engines/tflite_helper.h:57:18:EI_IMPULSE_ERROR fill_input_tensor_from_matrix(ei_feature_t*, ei_feature_t*, TfLiteTensor*, uint32_t*, uint32_t, size_t, size_t)	48	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/classifier/inferencing_engines/tflite_eon.h:57:25:EI_IMPULSE_ERROR inference_tflite_setup(ei_learning_block_config_tflite_graph_t*, uint64_t*, TfLiteTensor*, TfLiteTensor**, ei_unique_ptr_t&)	24	static
-/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:79:6:void ei_printf_float(float)	24	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:108:6:void ei_printf_float(float)	24	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/classifier/ei_print_results.h:53:6:void ei_print_results(ei_impulse_handle_t*, ei_impulse_result_t*)	200	static
-/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:162:17:void ei_wrapper_init()	8	static
-/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:177:17:void ei_wrapper_run_inference()	0	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:191:17:void ei_wrapper_init()	8	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:209:17:void ei_wrapper_run_inference()	0	static
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/arm-none-eabi/include/c++/14.3.1/bits/unique_ptr.h:393:7:std::unique_ptr<_Tp, _Dp>::~unique_ptr() [with _Tp = void; _Dp = std::function<void(void*)>]	16	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/classifier/inferencing_engines/tflite_eon.h:199:18:EI_IMPULSE_ERROR run_nn_inference(const ei_impulse_t*, ei_feature_t*, uint32_t, uint32_t*, uint32_t, ei_impulse_result_t*, void*, bool)	176	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/dsp/numpy.hpp:1841:16:static int ei::numpy::power_spectrum(float*, size_t, float*, size_t, uint16_t)	96	static
@@ -133,7 +134,7 @@
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/arm-none-eabi/include/c++/14.3.1/bits/unique_ptr.h:200:12:void std::__uniq_ptr_impl<_Tp, _Dp>::reset(pointer) [with _Tp = ei::ei_matrix; _Dp = std::default_delete<ei::ei_matrix>]	8	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/classifier/ei_run_classifier.h:210:29:EI_IMPULSE_ERROR {anonymous}::process_impulse(ei_impulse_handle_t*, ei::signal_t*, ei_impulse_result_t*, bool)	152	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/classifier/ei_run_classifier.h:1061:29:EI_IMPULSE_ERROR {anonymous}::run_classifier(ei::signal_t*, ei_impulse_result_t*, bool)	0	static
-/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:184:17:void ei_wrapper_update()	304	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:216:17:void ei_wrapper_update()	328	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/classifier/ei_run_classifier.h:454:29:EI_IMPULSE_ERROR {anonymous}::process_impulse_continuous(ei_impulse_handle_t*, ei::signal_t*, ei_impulse_result_t*, bool)	144	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/classifier/ei_run_classifier.h:973:29:EI_IMPULSE_ERROR {anonymous}::run_classifier_continuous(ei::signal_t*, ei_impulse_result_t*, bool, bool)	0	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/classifier/postprocessing/ei_postprocessing_types.h:159:3:ei_threshold_desc_t::ei_threshold_desc_t(ei_threshold_desc_t&&)	16	static
@@ -141,4 +142,4 @@
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/arm-none-eabi/include/c++/14.3.1/bits/vector.tcc:111:7:) [with _Args = {ei_threshold_desc_t}; _Tp = ei_threshold_desc_t; _Alloc = std::allocator<ei_threshold_desc_t>]	8	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/classifier/postprocessing/ei_postprocessing_thresholds.h:57:18:EI_IMPULSE_ERROR get_thresholds_postprocessing(const ei_postprocessing_block_t*, std::vector<ei_threshold_desc_t>&)	88	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/classifier/postprocessing/ei_postprocessing_thresholds.h:189:18:EI_IMPULSE_ERROR set_threshold_postprocessing(const ei_postprocessing_block_t*, std::string, float)	128	static
-/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:314:1:cpp)	24	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:380:1:cpp)	24	static

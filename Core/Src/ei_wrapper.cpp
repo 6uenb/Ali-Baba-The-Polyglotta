@@ -2,9 +2,11 @@
 #include "edge-impulse-sdk/classifier/ei_run_classifier.h"
 #include "main.h"
 #include "usbd_cdc_if.h"
+#include "crc.h"
 #include <stdio.h>
 #include <string.h>
 #include <stdarg.h>
+#include <stdlib.h>
 
 // Forward declarations of ring buffer functions from audio_pipeline.c
 extern "C" {
@@ -24,6 +26,33 @@ static SystemState current_state = STATE_LOCKED;
 static uint32_t penalty_start_time = 0;
 static uint32_t consecutive_failures = 0;
 static volatile bool run_inference_requested = false;
+static uint32_t message_counter = 0;
+
+// Helper to calculate signature using hardware CRC32
+static uint32_t compute_signature(uint32_t command_id, uint32_t counter) {
+    uint32_t data[3] = { command_id, counter, 0x51554E47 }; // QUNG pre-shared key
+    return HAL_CRC_Calculate(&hcrc, data, 3);
+}
+
+// Helper to calculate Zero Crossing Rate (ZCR) and Short-Time Energy (STE)
+static void calculate_spectral_metrics(uint32_t *out_zcr, uint32_t *out_ste) {
+    uint32_t zcr_count = 0;
+    uint64_t energy_sum = 0;
+    int16_t prev_sample = audio_ring_buffer_get_sample(0);
+
+    for (uint32_t i = 0; i < 40000; i++) {
+        int16_t sample = audio_ring_buffer_get_sample(i);
+        energy_sum += abs(sample);
+        if (i > 0) {
+            if ((prev_sample >= 0 && sample < 0) || (prev_sample < 0 && sample >= 0)) {
+                zcr_count++;
+            }
+        }
+        prev_sample = sample;
+    }
+    *out_zcr = zcr_count;
+    *out_ste = (uint32_t)(energy_sum / 40000);
+}
 
 // Helper to print float as whole and fractional parts (4 decimal places) without using %f
 static void format_double_to_str(char *buf, float val) {
@@ -163,6 +192,7 @@ extern "C" void ei_wrapper_init(void) {
     current_state = STATE_LOCKED;
     consecutive_failures = 0;
     run_inference_requested = false;
+    message_counter = 0;
     
     // Initial LED State: Green OFF, Red OFF, Orange OFF, Blue OFF
     HAL_GPIO_WritePin(GPIOD, LD4_Pin, GPIO_PIN_RESET); // Green (PD12)
@@ -170,7 +200,9 @@ extern "C" void ei_wrapper_init(void) {
     HAL_GPIO_WritePin(GPIOD, LD5_Pin, GPIO_PIN_RESET); // Red (PD14)
     HAL_GPIO_WritePin(GPIOD, LD6_Pin, GPIO_PIN_RESET); // Blue (PD15)
     
-    ei_printf("OpenSesame: System initialized in STATE_LOCKED (Door closed).\n");
+    // Send authenticated boot packet (command_id = 0, counter = 0)
+    uint32_t sig = compute_signature(0, 0);
+    ei_printf("SYSTEM_BOOT:0:0x%08lX\n", (unsigned long)sig);
 }
 
 // Request to run inference from the audio pipeline (C context)
@@ -194,12 +226,16 @@ extern "C" void ei_wrapper_update(void) {
                 HAL_GPIO_WritePin(GPIOD, LD4_Pin, GPIO_PIN_RESET); // Green OFF
                 HAL_GPIO_WritePin(GPIOD, LD5_Pin, GPIO_PIN_RESET); // Red OFF
                 
-                ei_printf("DOOR_LOCKED\n");
+                message_counter++;
+                uint32_t sig = compute_signature(2, message_counter); // command_id = 2 (DOOR_LOCKED)
+                ei_printf("DOOR_LOCKED:%lu:0x%08lX\n", (unsigned long)message_counter, (unsigned long)sig);
             }
             // Wait for release
             while (HAL_GPIO_ReadPin(GPIOA, B1_Pin) == GPIO_PIN_SET);
         }
     }
+
+
 
     // 2. Handle Penalty Lockout Timeout
     if (current_state == STATE_PENALTY) {
@@ -216,6 +252,9 @@ extern "C" void ei_wrapper_update(void) {
     // 3. Process Inference Request
     if (run_inference_requested) {
         run_inference_requested = false;
+        if (current_state != STATE_LOCKED) {
+            return; // Skip inference if already unlocked or in penalty
+        }
         
         if (audio_ring_buffer_get_count() < 40000) {
             return; // Ring buffer not fully populated (needs 2.5s)
@@ -283,7 +322,10 @@ extern "C" void ei_wrapper_update(void) {
             
             char str_best[16];
             format_double_to_str(str_best, best_keyword_score);
-            ei_printf("DOOR_UNLOCKED (score: %s)\n", str_best);
+            
+            message_counter++;
+            uint32_t sig = compute_signature(1, message_counter); // command_id = 1 (DOOR_UNLOCKED)
+            ei_printf("DOOR_UNLOCKED:%lu:0x%08lX:%s\n", (unsigned long)message_counter, (unsigned long)sig, str_best);
             
             // Dump success audio
             dump_audio_pcm(score_vn, score_en, score_de, score_noise, score_unknown);
@@ -291,11 +333,35 @@ extern "C" void ei_wrapper_update(void) {
         } else {
             // FAILED ATTEMPT
             consecutive_failures++;
-            ei_printf("INF: Failed attempt %lu/5\n", consecutive_failures);
+            
+            uint32_t zcr = 0;
+            uint32_t ste = 0;
+            calculate_spectral_metrics(&zcr, &ste);
+            
+            const char *reason = "unknown";
+            if (best_keyword_score >= 0.50f) {
+                reason = "mispronunciation";
+            } else if (score_unknown > 0.50f) {
+                reason = "incorrect_passphrase";
+            } else {
+                reason = "noise";
+            }
+            
+            char str_best[16];
+            format_double_to_str(str_best, best_keyword_score);
+            
+            message_counter++;
+            uint32_t sig = compute_signature(3, message_counter); // command_id = 3 (DOOR_REJECTED)
+            ei_printf("DOOR_REJECTED:%lu:0x%08lX:%s:%s:%lu:%lu\n",
+                      (unsigned long)message_counter,
+                      (unsigned long)sig,
+                      reason,
+                      str_best,
+                      (unsigned long)zcr,
+                      (unsigned long)ste);
             
             // Conditional dump for near-matches (>=50%)
             if (best_keyword_score >= 0.50f) {
-                ei_printf("INF: Near match detected, dumping audio...\n");
                 dump_audio_pcm(score_vn, score_en, score_de, score_noise, score_unknown);
             }
             

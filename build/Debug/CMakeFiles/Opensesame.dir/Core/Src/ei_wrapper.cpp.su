@@ -301,14 +301,16 @@
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/classifier/ei_run_classifier.h:1061:29:EI_IMPULSE_ERROR {anonymous}::run_classifier(ei::signal_t*, ei_impulse_result_t*, bool)	24	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/classifier/ei_run_classifier.h:1094:42:EI_IMPULSE_ERROR {anonymous}::run_classifier(ei_impulse_handle_t*, ei::signal_t*, ei_impulse_result_t*, bool)	24	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/classifier/ei_run_classifier.h:1276:42:EI_IMPULSE_ERROR {anonymous}::run_impulse(ei_impulse_result_t*, std::function<void(float*, unsigned int)>, bool)	120	static
-/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:29:13:void format_double_to_str(char*, float)	24	static
-/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:44:6:)	32	static
-/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:79:6:void ei_printf_float(float)	32	static
-/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:86:12:int ei_get_audio_data(size_t, size_t, float*)	32	static
-/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:94:13:void dump_audio_pcm(float, float, float, float, float)	160	static
-/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:162:17:void ei_wrapper_init()	8	static
-/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:177:17:void ei_wrapper_run_inference()	4	static
-/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:184:17:void ei_wrapper_update()	304	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:32:17:uint32_t compute_signature(uint32_t, uint32_t)	32	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:38:13:void calculate_spectral_metrics(uint32_t*, uint32_t*)	64	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:58:13:void format_double_to_str(char*, float)	24	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:73:6:)	32	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:108:6:void ei_printf_float(float)	32	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:115:12:int ei_get_audio_data(size_t, size_t, float*)	32	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:123:13:void dump_audio_pcm(float, float, float, float, float)	160	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:191:17:void ei_wrapper_init()	16	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:209:17:void ei_wrapper_run_inference()	4	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:216:17:void ei_wrapper_update()	344	static
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/arm-none-eabi/include/c++/14.3.1/bits/std_function.h:239:5:constexpr std::_Function_base::_Function_base()	16	static
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/arm-none-eabi/include/c++/14.3.1/bits/std_function.h:435:2:)>::function(_Functor&&) [with _Functor = void (&)(void*); _Constraints = void; _Res = void; _ArgTypes = {void*}]	24	static
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/arm-none-eabi/include/c++/14.3.1/bits/unique_ptr.h:235:40:std::__uniq_ptr_data<void, std::function<void(void*)>, true, true>::__uniq_ptr_data(std::__uniq_ptr_impl<void, std::function<void(void*)> >::pointer, _Del&&) [with _Del = std::function<void(void*)>][inherited from std::__uniq_ptr_impl<void, std::function<void(void*)> >]	24	static
@@ -1288,5 +1290,5 @@
 /opt/st/stm32cubeclt_1.21.0/GNU-tools-for-STM32/arm-none-eabi/include/c++/14.3.1/bits/move.h:137:5:constexpr typename std::remove_reference<_Tp>::type&& std::move(_Tp&&) [with _Tp = ei_impulse_result_bounding_box_t&]	16	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/dsp/ei_flatten.h:41:7:flatten_class::~flatten_class()	16	static
 /home/quang/stm32prj/407/Opensesame/edge-impulse-sdk/dsp/ei_flatten.h:41:7:virtual flatten_class::~flatten_class()	16	static
-/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:314:1:void __static_initialization_and_destruction_0()	8	static
-/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:314:1:cpp)	8	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:375:1:void __static_initialization_and_destruction_0()	8	static
+/home/quang/stm32prj/407/Opensesame/Core/Src/ei_wrapper.cpp:375:1:cpp)	8	static

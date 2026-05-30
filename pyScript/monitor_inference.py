@@ -16,6 +16,111 @@ import wave
 import time
 from datetime import datetime
 
+# Global security variables
+last_counter = -1
+SHARED_KEY = 0x51554E47  # "QUNG" pre-shared key
+
+def stm32_crc32(data_words):
+    """Emulates STM32 Hardware CRC32 (polynomial: 0x04C11DB7, initial: 0xFFFFFFFF, no reflection)."""
+    crc = 0xFFFFFFFF
+    for word in data_words:
+        crc ^= word
+        for _ in range(32):
+            if crc & 0x80000000:
+                crc = ((crc << 1) ^ 0x04C11DB7) & 0xFFFFFFFF
+            else:
+                crc = (crc << 1) & 0xFFFFFFFF
+    return crc
+
+def verify_signature(cmd_id, counter, sig_str):
+    """Calculates expected CRC32 and verifies it against the received signature."""
+    try:
+        received_sig = int(sig_str, 16)
+        expected_sig = stm32_crc32([cmd_id, counter, SHARED_KEY])
+        return received_sig == expected_sig
+    except ValueError:
+        return False
+
+def process_mcu_message(decoded_line):
+    """Parses, validates, and processes incoming authenticated MCU commands."""
+    global last_counter
+    parts = decoded_line.split(":")
+    cmd = parts[0]
+    
+    if cmd == "SYSTEM_BOOT":
+        try:
+            counter = int(parts[1])
+            sig_str = parts[2]
+            if verify_signature(0, counter, sig_str):
+                last_counter = 0
+                print(f"🔒 [SYSTEM_BOOT] Board rebooted successfully. Counter reset to 0. Signature: {sig_str} (VALID)")
+            else:
+                print(f"⚠️  [SECURITY WARNING] SYSTEM_BOOT signature INVALID! Signature: {sig_str}")
+        except Exception as e:
+            print(f"❌ Failed to parse SYSTEM_BOOT: {e}")
+            
+    elif cmd == "DOOR_UNLOCKED":
+        try:
+            counter = int(parts[1])
+            sig_str = parts[2]
+            confidence = float(parts[3])
+            
+            # Check counter to prevent replay attacks
+            if counter <= last_counter:
+                print(f"⚠️  [SECURITY WARNING] Replay Attack Suspected! DOOR_UNLOCKED counter {counter} is not greater than last {last_counter}!")
+                return
+                
+            # Verify signature
+            if verify_signature(1, counter, sig_str):
+                last_counter = counter
+                print(f"🔓 [Access Granted] DOOR UNLOCKED! Counter: {counter} | Confidence: {confidence:.2f} | Signature: {sig_str} (VALID)")
+            else:
+                print(f"⚠️  [SECURITY WARNING] DOOR_UNLOCKED signature INVALID! Signature: {sig_str}")
+        except Exception as e:
+            print(f"❌ Failed to parse DOOR_UNLOCKED: {e}")
+            
+    elif cmd == "DOOR_LOCKED":
+        try:
+            counter = int(parts[1])
+            sig_str = parts[2]
+            
+            # Check counter to prevent replay attacks
+            if counter <= last_counter:
+                print(f"⚠️  [SECURITY WARNING] Replay Attack Suspected! DOOR_LOCKED counter {counter} is not greater than last {last_counter}!")
+                return
+                
+            # Verify signature
+            if verify_signature(2, counter, sig_str):
+                last_counter = counter
+                print(f"🔒 [DOOR LOCKED] Door secured. Counter: {counter} | Signature: {sig_str} (VALID)")
+            else:
+                print(f"⚠️  [SECURITY WARNING] DOOR_LOCKED signature INVALID! Signature: {sig_str}")
+        except Exception as e:
+            print(f"❌ Failed to parse DOOR_LOCKED: {e}")
+            
+    elif cmd == "DOOR_REJECTED":
+        try:
+            counter = int(parts[1])
+            sig_str = parts[2]
+            reason = parts[3]
+            confidence = float(parts[4])
+            zcr = int(parts[5])
+            ste = int(parts[6])
+            
+            # Check counter to prevent replay attacks
+            if counter <= last_counter:
+                print(f"⚠️  [SECURITY WARNING] Replay Attack Suspected! DOOR_REJECTED counter {counter} is not greater than last {last_counter}!")
+                return
+                
+            # Verify signature
+            if verify_signature(3, counter, sig_str):
+                last_counter = counter
+                print(f"❌ [Access Denied] Rejection: {reason.upper()} | Confidence: {confidence:.2f} | ZCR: {zcr} | STE: {ste} | Counter: {counter} | Signature: {sig_str} (VALID)")
+            else:
+                print(f"⚠️  [SECURITY WARNING] DOOR_REJECTED signature INVALID! Signature: {sig_str}")
+        except Exception as e:
+            print(f"❌ Failed to parse DOOR_REJECTED: {e}")
+
 def find_port():
     """Try to find the correct STM32 Virtual ComPort using USB VID/PID or descriptions."""
     try:
@@ -177,7 +282,10 @@ def main():
                 try:
                     decoded = line.decode('utf-8', errors='ignore').strip()
                     if decoded:
-                        if decoded.startswith("INF:") or decoded.startswith("DOOR_") or decoded.startswith("SYSTEM_") or decoded.startswith("PENALTY_"):
+                        cmd_prefix = decoded.split(":")[0]
+                        if cmd_prefix in ["SYSTEM_BOOT", "DOOR_UNLOCKED", "DOOR_LOCKED", "DOOR_REJECTED"]:
+                            process_mcu_message(decoded)
+                        elif decoded.startswith("INF:") or decoded.startswith("SYSTEM_") or decoded.startswith("PENALTY_"):
                             print(f"📣 {decoded}")
                         else:
                             print(decoded)

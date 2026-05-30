@@ -1,0 +1,15 @@
+{
+    "timestamp": "2026-05-30 13:17:08",
+    "best_keyword": "vung_oi_mo_ra_vn",
+    "best_score": 0.8711,
+    "scores": {
+        "vung_oi_mo_ra_vn": 0.8711,
+        "open_sesame_en": 0.0781,
+        "sesam_oeffne_dich_de": 0.0,
+        "noise": 0.0469,
+        "unknown": 0.0039
+    },
+    "zcr": 20817,
+    "ste": 874,
+    "is_confident": true
+}
