@@ -37,6 +37,20 @@ body {
     position: relative;
 }
 
+body::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: linear-gradient(to bottom, rgba(11, 15, 25, 0.4) 0%, rgba(15, 23, 42, 0.85) 100%), url('/static/images/desert_night_bg.png');
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    filter: blur(4px);
+    z-index: -2;
+    pointer-events: none;
+}
+
 /* Background Glowing Orbs */
 .glow-container {
     position: absolute;
@@ -53,7 +67,7 @@ body {
     position: absolute;
     border-radius: 50%;
     filter: blur(120px);
-    opacity: 0.15;
+    opacity: 0.04;
     mix-blend-mode: screen;
     animation: pulse 12s infinite alternate ease-in-out;
 }
@@ -243,95 +257,118 @@ body {
     flex: 1;
 }
 
-.lock-wrapper {
+.cave-entrance {
     position: relative;
-    width: 100px;
-    height: 120px;
-    margin-top: 40px;
-}
-
-.lock-shackle {
-    width: 68px;
-    height: 70px;
-    border: 8px solid hsl(215, 15%, 65%);
-    border-bottom: none;
-    border-top-left-radius: 40px;
-    border-top-right-radius: 40px;
-    position: absolute;
-    top: -45px;
-    left: 16px;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    transform-origin: left bottom;
-}
-
-.lock-body {
-    width: 100px;
-    height: 80px;
-    background: linear-gradient(135deg, hsl(215, 20%, 30%), hsl(215, 20%, 15%));
-    border: 2px solid hsl(215, 15%, 45%);
+    width: 320px;
+    height: 320px;
+    margin: 20px auto;
     border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+    transition: all 0.5s ease;
+    overflow: visible;
+}
+
+/* SVG Vector Lion Head styling */
+.lion-svg {
     position: absolute;
-    bottom: 0;
+    top: 0;
     left: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: inset 0 2px 5px rgba(255,255,255,0.1), 0 10px 20px rgba(0,0,0,0.5);
-    transition: all 0.4s ease;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    pointer-events: none;
+    filter: drop-shadow(0 0 18px rgba(60, 40, 160, 0.6));
+    transition: filter 0.3s;
 }
 
-.lock-keyhole {
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: #000;
-    position: relative;
+.lion-svg:hover {
+    filter: drop-shadow(0 0 30px rgba(100, 80, 200, 0.9));
 }
 
-.lock-keyhole::after {
-    content: '';
-    position: absolute;
-    width: 8px;
-    height: 16px;
-    background: #000;
-    top: 10px;
-    left: 4px;
+#landmark-svg-img {
+    opacity: 0;
+    transition: opacity 1s ease;
 }
 
-/* Lock States styling */
-.lock-wrapper.unlocked .lock-shackle {
-    top: -60px;
-    left: 10px;
-    transform: rotate(-30deg);
-    border-color: var(--success);
+#mouth-svg-glow {
+    opacity: 0;
 }
 
-.lock-wrapper.unlocked .lock-body {
-    border-color: var(--success);
-    box-shadow: 0 0 30px var(--success-glow), inset 0 2px 5px rgba(255,255,255,0.1);
+/* Actuator Lock States & Eye Colors */
+.cave-entrance .eye-glow {
+    transition: fill 0.5s ease, opacity 0.5s ease;
 }
 
-.lock-wrapper.locked .lock-shackle {
-    top: -45px;
-    transform: rotate(0deg);
-    border-color: hsl(215, 15%, 65%);
+.cave-entrance .eye-core {
+    transition: fill 0.5s ease;
 }
 
-.lock-wrapper.locked .lock-body {
-    border-color: hsl(215, 15%, 45%);
+/* LOCKED STATE (icy blue-violet) */
+.cave-entrance.locked .eye-glow {
+    fill: #3730a3;
+    opacity: 0.45;
+}
+.cave-entrance.locked .eye-core {
+    fill: #c7d2fe;
 }
 
-.lock-wrapper.penalty {
+/* UNLOCKED STATE */
+.cave-entrance.unlocked {
+    box-shadow: 0 0 45px rgba(16, 185, 129, 0.35);
+}
+
+.cave-entrance.unlocked .eye-glow {
+    fill: #10b981;
+    animation: eye-glow-breathe 2.5s infinite alternate ease-in-out;
+}
+.cave-entrance.unlocked .eye-core {
+    fill: #a7f3d0;
+}
+
+.cave-entrance.unlocked #mouth-svg-glow {
+    animation: glow-burst 3s forwards;
+}
+
+.cave-entrance.unlocked #landmark-svg-img {
+    animation: reveal-landmark 3s forwards;
+}
+
+/* PENALTY STATE */
+.cave-entrance.penalty {
     animation: shake 0.3s ease-in-out infinite;
+    box-shadow: 0 0 45px rgba(244, 63, 94, 0.35);
 }
 
-.lock-wrapper.penalty .lock-shackle {
-    border-color: var(--danger);
+.cave-entrance.penalty .eye-glow {
+    fill: #f43f5e;
+    animation: eye-glow-flash 0.25s infinite alternate ease-in-out;
+}
+.cave-entrance.penalty .eye-core {
+    fill: #fecdd3;
 }
 
-.lock-wrapper.penalty .lock-body {
-    border-color: var(--danger);
-    box-shadow: 0 0 30px var(--danger-glow), inset 0 2px 5px rgba(255,255,255,0.1);
+@keyframes eye-glow-breathe {
+    0% { opacity: 0.4; }
+    100% { opacity: 0.95; }
+}
+
+@keyframes eye-glow-flash {
+    0% { opacity: 0.2; }
+    100% { opacity: 1; }
+}
+
+@keyframes glow-burst {
+    0% { opacity: 0; }
+    15% { opacity: 1; }
+    45% { opacity: 0.85; }
+    100% { opacity: 0; }
+}
+
+@keyframes reveal-landmark {
+    0% { opacity: 0; filter: brightness(0.2); }
+    35% { opacity: 0.2; filter: brightness(0.4); }
+    70% { opacity: 0.8; filter: brightness(1.1); }
+    100% { opacity: 1; filter: brightness(1); }
 }
 
 @keyframes shake {
@@ -958,4 +995,72 @@ body {
     border-color: rgba(14, 165, 233, 0.4);
     color: var(--primary);
     box-shadow: 0 0 10px rgba(14, 165, 233, 0.15);
+}
+
+/* Lightbox Modal for Enlarged Landmarks */
+.mouth-open-group {
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.lightbox-modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(10, 8, 28, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.lightbox-modal.show {
+    opacity: 1;
+}
+
+.lightbox-content {
+    max-width: 80%;
+    max-height: 75%;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(14, 165, 233, 0.25);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.lightbox-modal.show .lightbox-content {
+    transform: scale(1);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    color: #f0ede8;
+    font-size: 40px;
+    font-weight: 300;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.lightbox-close:hover {
+    color: var(--danger);
+    transform: scale(1.1);
+    text-shadow: 0 0 10px rgba(244, 63, 94, 0.5);
+}
+
+.lightbox-caption {
+    margin-top: 20px;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
 }

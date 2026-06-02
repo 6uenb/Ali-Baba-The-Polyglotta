@@ -606,13 +606,15 @@ Giao diện hiển thị theo dạng Responsive Grid chia làm các khối Panel
     *   `Connected`: Đèn LED xanh dương nhấp nháy mượt mà (chỉ báo nhịp thở - pulsing micro-animation).
     *   `Disconnected`: Đèn LED đỏ kèm text báo mất kết nối.
 
-#### Component B: Virtual Door Actuator (Task 2)
-*   Nằm trung tâm giao diện, chứa một **Ổ khóa ảo 3D** thiết kế bằng CSS nguyên bản.
-*   **CSS Keyframe Animations:**
-    *   *Khi mở khóa (Unlock):* Còng khóa (Shackle) nhấc lên, xoay nghiêng, chuyển sang màu xanh Emerald, tỏa ánh sáng neon dịu nhẹ (`box-shadow: 0 0 20px hsl(142, 70%, 45%)`).
-    *   *Khi bị khóa lại (Locked):* Còng sập xuống, chuyển màu xám bạc Metallic.
-    *   *Khi bị phạt/từ chối (Rejected):* Ổ khóa rung lắc mạnh (Shake animation) và chuyển sang màu đỏ Crimson.
-*   Có nút bấm **"Lock Door Manually"** trên Web để gửi lệnh đóng khóa ngược lại MCU qua cổng Serial (Task 1).
+#### Component B: Virtual Actuator (Cave of Wonders - Task 2)
+*   Nằm trung tâm giao diện là bộ kích hoạt giả lập **Cave of Wonders** dựa trên hình tượng đầu sư tử đá thần thoại trong phim Aladdin:
+    *   **Nền giao diện:** Nền cát đêm sa mạc hoạt hình mềm mại với hiệu ứng làm mờ nhòe (`desert_night_bg.png`).
+    *   **Đầu sư tử đá:** Vẽ bằng đồ họa vector inline `<svg>` sắc nét có kích thước vuông lớn `320px x 320px` để không bị méo lệch hình.
+    *   **Hàm răng và Miệng sư tử:** Khi mở khóa (Unlock), hàm trên và hàm dưới trượt mở (ẩn nhóm răng đóng `#mc` và hiện nhóm răng mở `#mo`). Miệng sư tử tạo hình cười rộng (`80px x 75px`), bên trong lòng miệng hiển thị tấm ảnh đặc sản ẩm thực tương ứng của ngôn ngữ kích hoạt (Bò kho cho tiếng Việt, Fish and chips cho tiếng Anh, và Đĩa xúc xích cho tiếng Đức) kèm theo quầng lửa màu cam đỏ rực sáng bùng lên rồi dịu dần. Tấm ảnh và quầng lửa được đặt hoàn toàn phía dưới các lớp răng nanh vector để tạo cảm giác chiều sâu 3D chân thực.
+    *   **Đèn trạng thái mắt sư tử (CSS Keyframe Animations):**
+        *   *Trạng thái LOCKED (Mặc định):* Mắt sư tử phát sáng xanh lam lạnh (`#3730a3` với nhân sáng trắng `#c7d2fe`, độ mờ `0.45`).
+        *   *Trạng thái UNLOCKED (Mở khóa):* Mắt sư tử chuyển màu xanh lục Emerald (`#10b981` với nhân sáng `#a7f3d0`), nhấp nháy theo hiệu ứng thở nhẹ nhàng (`eye-glow-breathe`).
+        *   *Trạng thái PENALTY (Phạt do spam sai):* Toàn bộ đầu sư tử rung lắc dữ dội (`shake`), mắt sư tử đổi màu đỏ Crimson (`#f43f5e` với nhân sáng `#fecdd3`) và chớp nháy rất nhanh liên tục (`eye-glow-flash`).
 
 #### Component C: Diagnostic Control & Confidence Level (Task 4)
 *   Thanh tiến trình (Progress Bar) động chạy từ 0-100% hiển thị độ tin cậy (`confidence`) của kết quả nhận diện.

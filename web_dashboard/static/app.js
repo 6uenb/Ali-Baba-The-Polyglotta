@@ -127,6 +127,62 @@ window.addEventListener('load', () => {
         refAudio.play().catch(e => console.error("Error playing reference audio:", e));
         appendConsoleLine("System", "Playing reference template: " + refFilename, "system-msg");
     });
+
+    // Bind click event on open mouth to trigger lightbox
+    const openMouthGroup = document.getElementById('mo');
+    const landmarkSvgImg = document.getElementById('landmark-svg-img');
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    function openLightbox() {
+        if (openMouthGroup && openMouthGroup.style.display !== 'none') {
+            const currentHref = landmarkSvgImg ? landmarkSvgImg.getAttribute('href') : '';
+            if (currentHref) {
+                lightboxImg.src = currentHref;
+                
+                // Get appropriate caption based on activeKeyword
+                let captionText = "Landmark Detail";
+                if (activeKeyword.includes('vn')) {
+                    captionText = "Bánh mì Bò kho (Vietnamese Beef Stew)";
+                } else if (activeKeyword.includes('en')) {
+                    captionText = "Fish and Chips (English Platter)";
+                } else if (activeKeyword.includes('de')) {
+                    captionText = "Bratwurst & Pretzels (German Platter)";
+                }
+                lightboxCaption.innerText = captionText;
+                
+                lightboxModal.style.display = 'flex';
+                setTimeout(() => {
+                    lightboxModal.classList.add('show');
+                }, 10);
+            }
+        }
+    }
+
+    function closeLightbox() {
+        if (lightboxModal) {
+            lightboxModal.classList.remove('show');
+            setTimeout(() => {
+                lightboxModal.style.display = 'none';
+            }, 300);
+        }
+    }
+
+    if (openMouthGroup) {
+        openMouthGroup.addEventListener('click', openLightbox);
+    }
+    if (lightboxClose) {
+        lightboxClose.addEventListener('click', closeLightbox);
+    }
+    if (lightboxModal) {
+        lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) {
+                closeLightbox();
+            }
+        });
+    }
 });
 
 function drawEmptyCanvas(ctx, w, h, label) {
@@ -238,15 +294,40 @@ function handleWSMessage(msg) {
 
 function updateLockState(state) {
     // Reset all status classes
-    lockWrapper.className = "lock-wrapper";
+    lockWrapper.className = "cave-entrance";
     lockWrapper.classList.add(state);
+    
+    const landmarkImg = document.getElementById('landmark-svg-img');
+    const mc = document.getElementById('mc');
+    const mo = document.getElementById('mo');
     
     if (state === "unlocked") {
         lockStateLabel.innerText = "UNLOCKED";
+        // Dynamically resolve and set landmark image based on active keyword
+        if (landmarkImg) {
+            if (activeKeyword.includes('vn')) {
+                landmarkImg.setAttribute('href', '/static/images/landmark_vn.png');
+            } else if (activeKeyword.includes('en')) {
+                landmarkImg.setAttribute('href', '/static/images/landmark_en.png');
+            } else {
+                landmarkImg.setAttribute('href', '/static/images/landmark_de.png');
+            }
+        }
+        
+        if (mc) mc.style.display = 'none';
+        if (mo) mo.style.display = 'block';
     } else if (state === "penalty") {
         lockStateLabel.innerText = "LOCKED OUT";
+        if (landmarkImg) landmarkImg.removeAttribute('href');
+        
+        if (mc) mc.style.display = 'block';
+        if (mo) mo.style.display = 'none';
     } else {
         lockStateLabel.innerText = "LOCKED";
+        if (landmarkImg) landmarkImg.removeAttribute('href');
+        
+        if (mc) mc.style.display = 'block';
+        if (mo) mo.style.display = 'none';
     }
 }
 
@@ -646,14 +727,18 @@ async function loadArchiveDetails(path) {
         if (data.is_confident) {
             confidenceBar.style.background = "linear-gradient(90deg, var(--primary), var(--success))";
             diagReason.innerText = "VALID KEYWORD";
+            updateLockState("unlocked");
         } else {
             confidenceBar.style.background = "linear-gradient(90deg, var(--warning), var(--danger))";
             if (data.best_score >= 0.5) {
                 diagReason.innerText = "MISPRONUNCIATION";
+                updateLockState("locked");
             } else if (data.scores && data.scores.unknown > 0.5) {
                 diagReason.innerText = "INCORRECT_PASSPHRASE";
+                updateLockState("locked");
             } else {
                 diagReason.innerText = "NOISE";
+                updateLockState("locked");
             }
         }
         

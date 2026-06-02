@@ -1,0 +1,349 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .root {
+    background: #0e0b2e;
+    font-family: 'Inter', sans-serif;
+    color: #f0ede8;
+  }
+
+  .app-header {
+    background: #08061c;
+    border-bottom: 1px solid rgba(100,80,200,0.2);
+    padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .app-header h1 { font-family:'Cinzel',serif; font-size:15px; font-weight:600; color:#f0ede8; letter-spacing:1px; }
+  .app-header p  { font-size:10px; color:#4a4470; margin-top:2px; }
+  .conn { display:flex; align-items:center; gap:6px; font-size:11px; color:#a78bfa; background:rgba(167,139,250,0.07); border:1px solid rgba(167,139,250,0.18); border-radius:20px; padding:4px 11px; }
+  .dot  { width:6px; height:6px; background:#a78bfa; border-radius:50%; animation:blink 1.8s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; padding:16px; }
+
+  .card {
+    background:#0a0820;
+    border:1px solid rgba(100,80,200,0.2);
+    border-radius:10px;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before,.card::after {
+    content:''; position:absolute;
+    width:16px; height:16px;
+    border-color:rgba(167,139,250,0.3); border-style:solid;
+  }
+  .card::before { top:0;left:0; border-width:1.5px 0 0 1.5px; border-radius:8px 0 0 0; }
+  .card::after  { bottom:0;right:0; border-width:0 1.5px 1.5px 0; border-radius:0 0 8px 0; }
+  .card-inner { padding:16px 15px; }
+
+  .ctitle {
+    font-family:'Cinzel',serif; font-size:10px; font-weight:600;
+    color:#a78bfa; letter-spacing:1.8px; text-transform:uppercase;
+    margin-bottom:13px; display:flex; align-items:center; gap:8px;
+  }
+  .ctitle::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,rgba(167,139,250,0.25),transparent); }
+
+  /* ── LION ── */
+  .lion-panel { grid-column:span 2; }
+
+  .lion-stage {
+    display:flex; flex-direction:column; align-items:center;
+    gap:10px; padding:8px 0 12px;
+  }
+
+  .lion-svg-wrap {
+    width:260px; height:260px;
+    cursor:pointer; position:relative;
+    filter:drop-shadow(0 0 18px rgba(60,40,160,0.6));
+    transition:filter .3s;
+    flex-shrink:0;
+  }
+  .lion-svg-wrap:hover { filter:drop-shadow(0 0 30px rgba(100,80,200,0.9)); }
+
+  /* Location inside mouth — clipped */
+  .mouth-window {
+    position:absolute;
+    left:50%; top:55%;
+    transform:translate(-50%, 0);
+    width:118px; height:70px;
+    border-radius:50% 50% 48% 48% / 30% 30% 50% 50%;
+    overflow:hidden;
+    display:none;
+    z-index:10;
+  }
+  .mouth-window.open { display:block; animation:mopen .45s ease; }
+  @keyframes mopen { from{clip-path:ellipse(0% 0% at 50% 50%)} to{clip-path:ellipse(100% 100% at 50% 50%)} }
+
+  .mouth-bg {
+    width:100%; height:100%;
+    background: linear-gradient(160deg,#0e2a4a 0%,#1a4a6e 40%,#0a1a2e 100%);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:3px;
+  }
+  .mouth-flag { font-size:20px; line-height:1; }
+  .mouth-city { font-family:'Cinzel',serif; font-size:9.5px; color:#f0ede8; letter-spacing:.5px; text-align:center; }
+  .mouth-lang { font-size:8.5px; color:#93c5fd; text-align:center; }
+
+  .lock-state { font-family:'Cinzel',serif; font-size:13px; letter-spacing:3px; color:#4a447a; }
+  .lock-state.open { color:#818cf8; }
+
+  /* ── METRICS ── */
+  .conf-row { display:flex; justify-content:space-between; font-size:11.5px; color:#9ca3af; margin-bottom:6px; }
+  .conf-row span:last-child { color:#f0ede8; font-weight:500; }
+  .conf-track { height:5px; background:rgba(255,255,255,0.05); border-radius:3px; overflow:hidden; }
+  .conf-fill   { height:100%; width:87%; background:linear-gradient(90deg,#3730a3,#818cf8); border-radius:3px; }
+
+  .badge { display:inline-block; padding:3px 10px; border-radius:12px; font-size:10.5px; margin-top:8px; }
+  .badge-ok   { background:rgba(99,102,241,0.12); color:#818cf8; border:1px solid rgba(99,102,241,0.25); }
+  .badge-warn { background:rgba(239,68,68,0.1);  color:#f87171; border:1px solid rgba(239,68,68,0.2); }
+
+  .spec-grid { display:grid; grid-template-columns:1fr 1fr; gap:5px 12px; margin-top:10px; }
+  .spec-item { font-size:11px; display:flex; justify-content:space-between; color:#6b7280; border-bottom:1px solid rgba(255,255,255,0.04); padding-bottom:4px; }
+  .spec-item span:last-child { color:#f0ede8; font-weight:500; }
+  .spec-dom { grid-column:span 2; border-top:1px solid rgba(100,80,200,0.1)!important; padding-top:5px!important; margin-top:2px; }
+
+  /* ── CONSOLE ── */
+  .console {
+    background:#050310; border-radius:5px;
+    padding:9px 11px; font-family:'JetBrains Mono',monospace;
+    font-size:10px; line-height:1.8; color:#4b5563;
+    max-height:90px; overflow:hidden;
+  }
+  .cg{color:#818cf8} .cs{color:#c4b5fd} .cr{color:#f87171} .cy{color:#9ca3af}
+
+  /* ── TABLE ── */
+  .htable { width:100%; border-collapse:collapse; font-size:11px; margin-top:12px; }
+  .htable th { color:#4b5563; font-weight:500; text-align:left; padding:0 0 6px; border-bottom:1px solid rgba(100,80,200,0.12); font-family:'Cinzel',serif; font-size:9px; letter-spacing:.5px; }
+  .htable td { padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.04); color:#9ca3af; }
+  .htable td:first-child { color:#4b5563; font-size:10px; }
+  .ev { padding:2px 7px; border-radius:10px; font-size:9.5px; font-weight:500; }
+  .ev-u { background:rgba(99,102,241,0.1); color:#818cf8; }
+  .ev-r { background:rgba(239,68,68,0.1);  color:#f87171; }
+  .ev-l { background:rgba(100,80,180,0.07);color:#6b5fa0; }
+  .sig  { color:#818cf8; font-size:10px; }
+
+  /* ── PALETTE ── */
+  .pal-row { display:flex; gap:10px; flex-wrap:wrap; }
+  .sw-wrap { display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .sw { width:40px; height:30px; border-radius:6px; }
+  .sw-name { font-size:9px; color:#6b7280; }
+  .sw-hex  { font-size:8px; color:#4b5563; font-family:monospace; }
+
+  .footer { text-align:center; padding:10px; font-size:9.5px; color:#2a2450; border-top:1px solid rgba(100,80,200,0.1); }
+</style>
+
+<div class="root">
+<header class="app-header">
+  <div>
+    <h1>Ali Baba & The Polyglotta</h1>
+    <p>STM32F407 Smart Lock Monitor</p>
+  </div>
+  <div class="conn"><div class="dot"></div>Connected</div>
+</header>
+
+<div class="grid">
+
+  <!-- LION PANEL -->
+  <div class="card lion-panel">
+    <div class="card-inner">
+      <div class="ctitle">Virtual Actuator</div>
+      <div class="lion-stage">
+
+        <div class="lion-svg-wrap" id="lionWrap" onclick="toggleLion()">
+          <!-- Location window inside mouth -->
+          <div class="mouth-window" id="mouthWindow">
+            <div class="mouth-bg">
+              <div class="mouth-flag">🕌</div>
+              <div class="mouth-city">Hà Nội, Việt Nam</div>
+              <div class="mouth-lang">"Vừng ơi mở ra"</div>
+            </div>
+          </div>
+
+          <svg width="260" height="260" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+            <!-- bg -->
+            <circle cx="130" cy="130" r="126" fill="#0e0b2e"/>
+
+            <!-- stars -->
+            <circle cx="20" cy="22" r="1.2" fill="#e0e7ff" opacity=".5"/>
+            <circle cx="238" cy="18" r="1"   fill="#e0e7ff" opacity=".4"/>
+            <circle cx="245" cy="55" r=".9"  fill="#e0e7ff" opacity=".4"/>
+            <circle cx="12"  cy="80" r=".9"  fill="#e0e7ff" opacity=".35"/>
+            <circle cx="228" cy="90" r="1"   fill="#e0e7ff" opacity=".3"/>
+            <circle cx="30"  cy="170" r=".8" fill="#e0e7ff" opacity=".3"/>
+
+            <!-- mane outer glow ring -->
+            <ellipse cx="130" cy="138" rx="100" ry="104" fill="#110d38" opacity=".6"/>
+
+            <!-- mane petals -->
+            <ellipse cx="46"  cy="98"  rx="26" ry="18" fill="#150f3a" transform="rotate(-28 46 98)"/>
+            <ellipse cx="214" cy="98"  rx="26" ry="18" fill="#150f3a" transform="rotate(28 214 98)"/>
+            <ellipse cx="32"  cy="130" rx="22" ry="16" fill="#120d35"/>
+            <ellipse cx="228" cy="130" rx="22" ry="16" fill="#120d35"/>
+            <ellipse cx="50"  cy="165" rx="24" ry="16" fill="#1a1545" transform="rotate(20 50 165)"/>
+            <ellipse cx="210" cy="165" rx="24" ry="16" fill="#1a1545" transform="rotate(-20 210 165)"/>
+            <ellipse cx="84"  cy="46"  rx="24" ry="17" fill="#1e1850" transform="rotate(-18 84 46)"/>
+            <ellipse cx="176" cy="46"  rx="24" ry="17" fill="#1e1850" transform="rotate(18 176 46)"/>
+            <ellipse cx="130" cy="34"  rx="22" ry="14" fill="#221c58"/>
+            <ellipse cx="72"  cy="192" rx="20" ry="13" fill="#1a1545" transform="rotate(15 72 192)"/>
+            <ellipse cx="188" cy="192" rx="20" ry="13" fill="#1a1545" transform="rotate(-15 188 192)"/>
+
+            <!-- face base -->
+            <ellipse cx="130" cy="138" rx="72" ry="76" fill="#1e1a50"/>
+
+            <!-- brow ledge -->
+            <rect x="72" y="90" width="116" height="14" rx="7" fill="#130f38" opacity=".55"/>
+
+            <!-- eye sockets -->
+            <ellipse cx="101" cy="118" rx="19" ry="15" fill="#0a0820"/>
+            <ellipse cx="159" cy="118" rx="19" ry="15" fill="#0a0820"/>
+            <!-- inner glow -->
+            <ellipse cx="101" cy="118" rx="14" ry="11" fill="#3730a3" opacity=".45"/>
+            <ellipse cx="159" cy="118" rx="14" ry="11" fill="#3730a3" opacity=".45"/>
+            <!-- bright core -->
+            <ellipse cx="101" cy="118" rx="9"  ry="7"  fill="#c7d2fe"/>
+            <ellipse cx="159" cy="118" rx="9"  ry="7"  fill="#c7d2fe"/>
+            <ellipse cx="101" cy="118" rx="5"  ry="4"  fill="#ffffff"/>
+            <ellipse cx="159" cy="118" rx="5"  ry="4"  fill="#ffffff"/>
+
+            <!-- brows -->
+            <path d="M83 105 Q101 97 119 105" fill="none" stroke="#0d0b28" stroke-width="4" stroke-linecap="round"/>
+            <path d="M141 105 Q159 97 177 105" fill="none" stroke="#0d0b28" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- nose -->
+            <ellipse cx="130" cy="148" rx="14" ry="10" fill="#130f38"/>
+            <path d="M122 148 Q130 144 138 148" fill="none" stroke="#2e2870" stroke-width="1.5" opacity=".6"/>
+
+            <!-- whisker dots -->
+            <circle cx="96"  cy="160" r="2.5" fill="#0d0b28" opacity=".6"/>
+            <circle cx="84"  cy="165" r="2.5" fill="#0d0b28" opacity=".6"/>
+            <circle cx="164" cy="160" r="2.5" fill="#0d0b28" opacity=".6"/>
+            <circle cx="176" cy="165" r="2.5" fill="#0d0b28" opacity=".6"/>
+
+            <!-- MOUTH CLOSED -->
+            <g id="mc">
+              <path d="M96 170 Q130 184 164 170" fill="#0f0c2e" stroke="#0a0820" stroke-width="2"/>
+              <rect x="106" y="169" width="14" height="9" rx="2" fill="#c8c0e8" opacity=".65"/>
+              <rect x="122" y="169" width="14" height="9" rx="2" fill="#c8c0e8" opacity=".65"/>
+              <rect x="138" y="169" width="14" height="9" rx="2" fill="#c8c0e8" opacity=".65"/>
+            </g>
+
+            <!-- MOUTH OPEN (hidden) — big open arch -->
+            <g id="mo" style="display:none">
+              <path d="M90 165 Q130 208 170 165" fill="#06041a" stroke="#0a0820" stroke-width="2"/>
+              <!-- top teeth -->
+              <rect x="100" y="164" width="13" height="9"  rx="2" fill="#ddd6fe" opacity=".8"/>
+              <rect x="115" y="164" width="13" height="9"  rx="2" fill="#ddd6fe" opacity=".8"/>
+              <rect x="130" y="164" width="13" height="9"  rx="2" fill="#ddd6fe" opacity=".8"/>
+              <rect x="145" y="164" width="13" height="9"  rx="2" fill="#ddd6fe" opacity=".8"/>
+              <!-- bottom teeth -->
+              <rect x="107" y="196" width="11" height="7" rx="2" fill="#ddd6fe" opacity=".6"/>
+              <rect x="120" y="196" width="11" height="7" rx="2" fill="#ddd6fe" opacity=".6"/>
+              <rect x="133" y="196" width="11" height="7" rx="2" fill="#ddd6fe" opacity=".6"/>
+            </g>
+
+            <!-- chin -->
+            <ellipse cx="130" cy="192" rx="26" ry="14" fill="#170e3a" opacity=".5"/>
+          </svg>
+        </div>
+
+        <div class="lock-state" id="llabel">LOCKED</div>
+        <div style="font-size:11px; color:#4b5563; margin-top:-4px">Click để thử unlock</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIAGNOSTICS -->
+  <div class="card">
+    <div class="card-inner">
+      <div class="ctitle">Inference Diagnostics</div>
+      <div class="conf-row"><span>Confidence Score</span><span>87%</span></div>
+      <div class="conf-track"><div class="conf-fill"></div></div>
+      <div class="badge badge-ok">✓ Access Granted</div>
+
+      <div style="margin-top:14px">
+        <div class="ctitle" style="font-size:9px;margin-bottom:8px">Rejection Analysis</div>
+        <div class="spec-grid">
+          <div class="spec-item"><span>Low-Mid (150–300Hz)</span><span>9%</span></div>
+          <div class="spec-item"><span>Speech (300–4kHz)</span><span>44%</span></div>
+          <div class="spec-item"><span>High (4–8kHz)</span><span>46%</span></div>
+          <div class="spec-item"><span>Flatness (300–3kHz)</span><span>0.751</span></div>
+          <div class="spec-item spec-dom"><span>Speech Dominance</span><span>0.44</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONSOLE + HISTORY -->
+  <div class="card">
+    <div class="card-inner">
+      <div class="ctitle">MCU Serial Console</div>
+      <div class="console">
+        <div><span class="cg">[SYS]</span> <span>STM32F407 — 168MHz ready</span></div>
+        <div><span class="cy">[VAD]</span> <span>Speech detected, buffering...</span></div>
+        <div><span class="cy">[INF]</span> <span>Classifier running — 130ms</span></div>
+        <div><span class="cs">[KWS]</span> <span class="cs">Match: "Vừng ơi mở ra" 87%</span></div>
+        <div><span class="cs">[LOCK]</span> <span class="cs">OPENED — LED PD12 ON</span></div>
+      </div>
+      <table class="htable">
+        <thead><tr><th>Time</th><th>Event</th><th>Sig</th></tr></thead>
+        <tbody>
+          <tr><td>14:22:01</td><td><span class="ev ev-u">UNLOCK</span></td><td class="sig">✓</td></tr>
+          <tr><td>14:20:44</td><td><span class="ev ev-r">REJECT</span></td><td class="sig">✓</td></tr>
+          <tr><td>14:18:30</td><td><span class="ev ev-l">LOCK</span></td><td class="sig">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PALETTE -->
+  <div class="card" style="grid-column:span 2">
+    <div class="card-inner">
+      <div class="ctitle">Color Palette — Cave of Wonders Night</div>
+      <div class="pal-row">
+        <div class="sw-wrap"><div class="sw" style="background:#0e0b2e;border:1px solid rgba(100,80,200,.25)"></div><div class="sw-name">Void</div><div class="sw-hex">#0e0b2e</div></div>
+        <div class="sw-wrap"><div class="sw" style="background:#150f3a"></div><div class="sw-name">Mane</div><div class="sw-hex">#150f3a</div></div>
+        <div class="sw-wrap"><div class="sw" style="background:#1e1a50"></div><div class="sw-name">Face</div><div class="sw-hex">#1e1a50</div></div>
+        <div class="sw-wrap"><div class="sw" style="background:#3730a3"></div><div class="sw-name">Cobalt</div><div class="sw-hex">#3730a3</div></div>
+        <div class="sw-wrap"><div class="sw" style="background:#818cf8"></div><div class="sw-name">Violet</div><div class="sw-hex">#818cf8</div></div>
+        <div class="sw-wrap"><div class="sw" style="background:#c4b5fd"></div><div class="sw-name">Lavender</div><div class="sw-hex">#c4b5fd</div></div>
+        <div class="sw-wrap"><div class="sw" style="background:#ffffff"></div><div class="sw-name">Eye glow</div><div class="sw-hex">#ffffff</div></div>
+        <div class="sw-wrap"><div class="sw" style="background:#f0ede8"></div><div class="sw-name">Text</div><div class="sw-hex">#f0ede8</div></div>
+        <div class="sw-wrap"><div class="sw" style="background:#9ca3af"></div><div class="sw-name">Muted</div><div class="sw-hex">#9ca3af</div></div>
+        <div class="sw-wrap"><div class="sw" style="background:#7c1d1d"></div><div class="sw-name">Jafar</div><div class="sw-hex">#7c1d1d</div></div>
+        <div class="sw-wrap"><div class="sw" style="background:#f87171"></div><div class="sw-name">Danger</div><div class="sw-hex">#f87171</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">© 2026 Opensesame Edge KWS · CRC32 poly 0x04C11DB7 · Click sư tử để demo</footer>
+</div>
+
+<script>
+function toggleLion() {
+  const label  = document.getElementById('llabel');
+  const mw     = document.getElementById('mouthWindow');
+  const mc     = document.getElementById('mc');
+  const mo     = document.getElementById('mo');
+  const isOpen = label.classList.contains('open');
+
+  if (!isOpen) {
+    label.textContent = 'OPENED';
+    label.classList.add('open');
+    mc.style.display = 'none';
+    mo.style.display = 'block';
+    mw.classList.add('open');
+  } else {
+    label.textContent = 'LOCKED';
+    label.classList.remove('open');
+    mc.style.display = 'block';
+    mo.style.display = 'none';
+    mw.classList.remove('open');
+  }
+}
+</script>
